@@ -16,6 +16,16 @@
       "permanent": false
     },
     {
+      "source": "/work/print",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/work/print/:path*",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
       "source": "/studio",
       "destination": "/work/",
       "permanent": true

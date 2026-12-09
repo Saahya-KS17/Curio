@@ -59,11 +59,11 @@ archive/, before-art/, before-after/, design-samples/   history and references, 
 ```
 
 ## 4b. Portfolio PDF (/work/print/)
-- Hidden page (noindex, not in nav or sitemap): a standalone A4 layout (cover, works grid 2 per row, "what I can make" and contact page), then the browser's Save as PDF.
+- **Owner-only:** `vercel.json` and `_redirects` redirect `/work/print` to `/work/` on the live site, so it only works locally (dev server). It is also noindex, not in nav or sitemap. It is a standalone A4 layout (cover, works grid 2 per row, "what I can make" and contact page), then the browser's Save as PDF.
 - Files: `src/pages/work/print.astro`, `src/styles/portfolio.css`, `src/scripts/portfolio.js`, wording in `src/content/pages/portfolio.md`.
 - Default pieces: artworks with `portfolio: true`, or `featured` if none are ticked. On the page the owner ticks and reorders pieces; this is saved in localStorage (`curio-portfolio-v1`). Cover text is `contenteditable` for one-off tweaks.
 - Print CSS uses `@page { margin: 12mm }` and square, contain-fit photos so 4 pieces fit per page. Phone styles are `screen`-only so they never affect printing. Check changes by printing to PDF (e.g. headless Edge `--print-to-pdf`).
-- `vercel.json` / `_redirects` must not redirect `/work/print`.
+- Keep the `/work/print` redirect in `vercel.json` and `_redirects`: the owner wants this page private.
 
 ## 5. Feature switches
 - **Workshops:** `settings.json → showWorkshops` (editable in the CMS). When off, there's no tab, page or Home section, and nothing ships.

@@ -54,9 +54,9 @@ That's all. To hide one again later, empty its box and Publish.
 **Tip:** the words on the buttons ("Join my WhatsApp community", "Email me") are under *Contact button words* on the same screen, and the box headings and text on the Contact page are under *Page wording → Contact page*.
 
 ## Download your portfolio (PDF)
-A ready-to-send PDF of your work for cafés and brands. It's a hidden page: it isn't in the menu, so bookmark it.
+A ready-to-send PDF of your work for cafés and brands. **Only you can use it:** it works on your computer only. On the live website, `/work/print/` just goes to the Work page, so visitors never see it.
 
-1. Open **`/work/print/`** on a computer: <http://localhost:4321/work/print/> on your computer, or `your-site.vercel.app/work/print/` online.
+1. Double-click **`Preview my website.bat`** (or `Edit my website.bat`), then open <http://localhost:4321/work/print/>. Bookmark it.
 2. On the left, **tick the pieces** you want and use **↑ ↓** to change their order. **All / None / Reset** help too. The pages on the right change as you go.
 3. Optional: **click the text on the cover** to change it just for this one download (for example, add the café's name).
 4. Press **Save as PDF**. In the print window, set the printer to **Save as PDF**, then save.
