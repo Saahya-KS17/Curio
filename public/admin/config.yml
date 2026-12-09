@@ -12,8 +12,6 @@ local_backend: true
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
-site_url: https://curio-placeholder.example
-display_url: https://curio-placeholder.example
 
 collections:
   # ───────────── Artworks ─────────────
