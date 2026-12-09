@@ -1,0 +1,33 @@
+---
+const { medium = 'sparkle', image = '', size = 64, class: cls = '' } = Astro.props;
+const known = ['painting', 'crochet', 'clay', 'pottery', 'mixed', 'portfolio'];
+---
+{image ? <img class={`micon ${cls}`} src={image} width={size} height={size} alt="" loading="lazy" style="object-fit:contain" /> : <svg class={`micon ${cls}`} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <g filter="url(#wobble)" stroke="var(--plum)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">
+    {medium === 'painting' && <>
+      <path d="M32 8c-14 0-24 9-24 21c0 9 7 13 13 13c5 0 5 5 4 8c-1 5 3 7 8 7c14 0 23-8 23-22c0-16-10-27-24-27z" fill="var(--peach)" />
+      <circle cx="21" cy="26" r="4" fill="var(--coral)"/><circle cx="33" cy="19" r="4" fill="var(--yellow)"/><circle cx="45" cy="26" r="4" fill="var(--sage)"/><circle cx="46" cy="39" r="4" fill="var(--lavender)"/>
+    </>}
+    {medium === 'crochet' && <>
+      <circle cx="30" cy="34" r="20" fill="var(--pink)" />
+      <path d="M14 28q16 8 32-2M12 38q18 8 36 0M20 18q14 12 22 28M32 14q4 16-4 40" fill="none" />
+      <path d="M44 50l14-30M54 14l6 4" fill="none" stroke-width="3" />
+    </>}
+    {(medium === 'clay' || medium === 'pottery') && <>
+      <path d="M22 12h20M20 16h24q-2 6 8 16q4 8-2 18q-4 8-18 8t-18-8q-6-10-2-18q10-10 8-16z" fill="var(--coral)" opacity=".85" />
+      <path d="M24 34q8 6 16 0" fill="none" />
+    </>}
+    {medium === 'mixed' && <>
+      <path d="M32 58V30" fill="none" stroke="var(--leaf-d)" stroke-width="3" />
+      <path d="M32 36c-12 2-20-6-20-16c12-2 20 6 20 16z" fill="var(--sage)" />
+      <path d="M32 30c12 2 20-8 20-18c-12-2-20 8-20 18z" fill="var(--sage-d)" />
+      <circle cx="32" cy="22" r="3" fill="var(--yellow)" />
+    </>}
+    {medium === 'portfolio' && <>
+      <path d="M8 18h18l4 5h26v30H8z" fill="var(--lavender)" />
+      <rect x="14" y="28" width="30" height="20" rx="2" fill="var(--cream)" transform="rotate(-5 29 38)" />
+      <path d="M20 44l8-8l6 5l6-7" fill="none" />
+    </>}
+    {!known.includes(medium) && <path d="M32 8l6 16l17 2l-13 11l4 17l-14-9l-14 9l4-17L9 26l17-2z" fill="var(--yellow)" />}
+  </g>
+</svg>}

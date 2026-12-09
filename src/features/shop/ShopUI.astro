@@ -1,0 +1,12 @@
+---
+// DORMANT: loaded by src/layouts/Base.astro only when features.shop is true. See TURNING-ON-THE-SHOP.md.
+import './shop.css';
+import OrderSlip from './OrderSlip.astro';
+import FabSlip from './FabSlip.astro';
+import { site } from '../../lib/site';
+const cfg = JSON.stringify({ contact: site.contact }).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="curio-config" set:html={cfg} />
+<OrderSlip />
+<FabSlip />
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

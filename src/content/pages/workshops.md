@@ -1,0 +1,18 @@
+---
+seoTitle: "Workshops"
+seoDescription: "Cozy Curio art & craft workshops for cafés, groups and friends."
+title: "Workshops"
+eyebrow: "let's make together"
+intro: "Small, cozy sessions where we make something with our hands."
+upcomingTitle: "Upcoming workshops"
+comingSoonTitle: "Workshops coming soon"
+comingSoonText: "I'm planning cozy art & craft workshops, for cafés, groups and friends. Message me to host one or to be the first to know."
+askButton: "Ask about workshops"
+askMessage: "Hi Curio! I'd like to know about your workshops."
+joinButton: "Ask about this workshop"
+pastTitle: "Past workshops"
+homeTitle: "Workshops"
+homeButton: "See workshops →"
+whatsIncluded: "What's included"
+fullyBooked: "Fully booked, message me to join the waitlist."
+---

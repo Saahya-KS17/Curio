@@ -1,0 +1,14 @@
+---
+/**
+ * One hand-inked shape: a colour fill that sits a hair off the line (colour "going over"),
+ * a bold outline, plus a thin second pass that wanders off and doesn't quite close.
+ * Pass hand-placed points, not a finished path.
+ */
+import { smooth, jitter, type Pt } from '../../../lib/sketch';
+const { pts, closed = true, fill = 'none', w = 4.4, seed = 1, jit = 1.1, ink = '#3b2a2a', ghost = true, tension = 0.5, spill = [0.9, 1.2] } = Astro.props as { pts: Pt[]; closed?: boolean; fill?: string; w?: number; seed?: number; jit?: number; ink?: string; ghost?: boolean; tension?: number; spill?: number[] };
+const d1 = smooth(jitter(pts, jit, seed), closed, tension);
+const d2 = smooth(jitter(pts, jit * 1.5, seed + 11), closed, tension);
+---
+{fill !== 'none' && <path d={d1} fill={fill} stroke="none" transform={`translate(${spill[0]} ${spill[1]})`} />}
+<path d={d1} fill="none" stroke={ink} stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />
+{ghost && <path d={d2} fill="none" stroke={ink} stroke-width={Math.max(1.2, w * 0.42)} stroke-linecap="round" opacity=".62" stroke-dasharray="70 6 34 8" transform="translate(1 1.4)" />}

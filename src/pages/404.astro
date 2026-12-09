@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from '../assets/doodles/cat/Cat.astro';
+import Star from '../assets/doodles/Star.astro';
+import { getPage } from '../lib/pages';
+const { d } = await getPage('notfound');
+---
+<Base title={d.seoTitle}>
+  <section class="wrap error-page">
+    <Cat pose="angry" size={190} />
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h1>{d.title}</h1>
+    <p class="lede muted">{d.text}</p>
+    <p><a class="btn" href="/">{d.button} <Star size={18} /></a></p>
+  </section>
+</Base>

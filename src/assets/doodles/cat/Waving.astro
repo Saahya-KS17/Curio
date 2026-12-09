@@ -1,0 +1,7 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" size={size} class={cls} label="Curio the cat waving hello">
+  <g class="cat-wave" style="transform-box:view-box;transform-origin:436px 378px"><g filter="url(#crayon)"><path d="M428 372 C446 352 458 330 462 306 C466 284 496 282 498 304 C500 330 474 360 440 384 Z" fill="#fffdf8" filter="url(#grain)" /><path d="M428 372 C446 352 458 330 462 306 C466 284 496 282 498 304 C500 330 474 360 440 384" fill="none" stroke="#3b2a2a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g><g stroke="#3b2a2a" stroke-width="5" stroke-linecap="round" filter="url(#crayon)"><path d="M512 290 l12 -10" /><path d="M518 312 l16 -2" /><path d="M500 276 l4 -14" /></g></g>
+</CatBase>

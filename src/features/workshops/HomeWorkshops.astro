@@ -1,0 +1,22 @@
+---
+// DORMANT: the Workshops section on the Home page. Only rendered while "Show Workshops on my website" is ON.
+import { getCollection } from 'astro:content';
+import { getPage } from '../../lib/pages';
+import { fmtDate } from './format';
+import { workshopContact } from '../../lib/contact';
+const { d: p } = await getPage('workshops');
+const ask = workshopContact(p.askMessage);
+const next = (await getCollection('workshops')).filter((w) => w.data.date >= new Date()).sort((a, b) => +a.data.date - +b.data.date)[0];
+---
+<section class="section band-lav torn-top torn-bottom" aria-labelledby="ws-h">
+  <div class="wrap center">
+    <h2 id="ws-h">{p.homeTitle}</h2><span class="squiggle"></span>
+    {next
+      ? <p class="lede"><strong>{next.data.title}</strong> · {fmtDate(next.data.date, { day: 'numeric', month: 'short' })}{next.data.time ? ` · ${next.data.time}` : ''}</p>
+      : <p class="lede">{p.comingSoonText}</p>}
+    <p style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center">
+      <a class="btn" href="/workshops/">{p.homeButton}</a>
+      {!next && <a class={`btn ${ask.wa ? 'wa' : 'ig'}`} href={ask.href} target="_blank" rel="noopener noreferrer">{ask.label || p.askButton}</a>}
+    </p>
+  </div>
+</section>

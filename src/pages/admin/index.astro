@@ -1,0 +1,27 @@
+---
+// The editor (Decap CMS). It lives here (not in /public) so that http://localhost:4321/admin/ works in the dev server too.
+// Its settings are in public/admin/config.yml. The editor is noindex and has its own, looser security headers (public/_headers).
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Curio — Content Manager</title>
+    <!-- Netlify Identity: invite-only login (only used once the site is online; see SECURITY-NOTES.md) -->
+    <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+  <body>
+    <!-- Decap CMS, pinned to an exact version -->
+    <script is:inline src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+    <script is:inline>
+      // Send people who just accepted an invite / reset a password to the dashboard.
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', function (user) {
+          if (!user) window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
+        });
+      }
+    </script>
+  </body>
+</html>

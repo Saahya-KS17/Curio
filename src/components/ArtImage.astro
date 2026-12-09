@@ -1,0 +1,13 @@
+---
+import Placeholder from '../assets/doodles/Placeholder.astro';
+import { photos } from '../lib/site';
+// One artwork picture: the cover (or first photo), or a soft doodle placeholder if there are no photos yet.
+const { art, medium, eager = false, class: cls = '' } = Astro.props;
+const d = art.data;
+const pics = photos(d.images);
+const src = d.cover || pics[0]?.src;
+const alt = pics[0]?.alt || d.title;
+---
+{src
+  ? <img class={cls} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  : <Placeholder medium={medium.id} mediumName={medium.name} icon={medium.icon} iconImage={medium.iconImage} seed={art.id} label={d.title} />}

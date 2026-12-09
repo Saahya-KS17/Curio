@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import ArtImage from '../../components/ArtImage.astro';
+import { site, mediumNames, inr, photos } from '../../lib/site';
+import '@fontsource/gochi-hand/latin-400.css';
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-700.css';
+import '../../styles/print.css';
+const c = site.contact;
+const all = await getCollection('artworks');
+const works = all.filter((a) => a.data.featured).concat(all.filter((a) => !a.data.featured)).slice(0, 8);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Curio — Portfolio</title>
+    <meta name="robots" content="noindex" />
+    <script is:inline src="/theme-init.js"></script>
+  </head>
+  <body class="print-page">
+    <div class="bar no-print"><a href="/work/">← Back to the site</a><button type="button" id="print-btn">Save as PDF / Print</button><span>In the print window choose “Save as PDF”.</span></div>
+    <section class="sheet cover">
+      <p class="small">portfolio</p>
+      <h1>Curio</h1>
+      <p class="tag">{site.tagline}</p>
+      <p class="pitch">Paintings, crochet and clay that make spaces feel cozy and a little magical. Available for café walls, menu art, custom merch, décor pieces and creative workshops.</p>
+      <p class="contact">{c.email} · WhatsApp +{c.whatsapp} · Instagram @{c.instagram} · {c.city}</p>
+    </section>
+    <section class="sheet">
+      <h2>Selected work</h2>
+      <div class="pgrid">
+        {works.map((w) => (
+          <figure>
+            <div class="pic">{w.data.images.length ? <img src={photos(w.data.images)[0].src} alt={w.data.title} /> : <ArtImage medium={w.data.medium} seed={w.id} label={w.data.title} />}</div>
+            <figcaption><strong>{w.data.title}</strong><br />{mediumNames[w.data.medium]} · {w.data.year}{w.data.size ? ` · ${w.data.size}` : ''}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+    <section class="sheet">
+      <h2>What I can make for you</h2>
+      <ul class="offers">
+        <li>Café walls &amp; murals</li><li>Menu boards &amp; signage art</li><li>Custom merch &amp; illustrations</li><li>Crochet &amp; clay pieces for décor or gifting</li><li>Creative workshops for cafés, teams &amp; events</li><li>Personal commissions</li>
+      </ul>
+      <h2>Starting prices</h2>
+      <table>{site.mediums.map((m) => <tr><td>{m.name}</td><td>from {inr(m.from)}</td><td>{m.turnaround}</td></tr>)}</table>
+      <p class="contact">Let's make something together → {c.email} · @{c.instagram} · curio-placeholder.example/work-with-me/</p>
+    </section>
+    <script>
+      document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+    </script>
+  </body>
+</html>

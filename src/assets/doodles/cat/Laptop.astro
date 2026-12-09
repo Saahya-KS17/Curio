@@ -1,0 +1,10 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" tail={false} size={size} class={cls} label="Curio the cat typing on a laptop">
+  <g filter="url(#crayon)"><path d="M196 404 H408 Q416 404 416 412 V490 H190 V412 Q190 404 196 404Z" fill="#d6dae0" stroke="#3b2a2a" stroke-width="8" stroke-linejoin="round" /><path d="M170 490 H436 L424 512 H182Z" fill="#b9bec7" stroke="#3b2a2a" stroke-width="7" stroke-linejoin="round" /><path d="M284 438 L290 424 L302 438 L314 424 L320 438 Q324 456 302 462 Q280 456 284 438Z" fill="#fffdf8" stroke="#3b2a2a" stroke-width="4" /></g>
+  <Arm x={226} y={404} r={22} /><Arm x={378} y={404} r={22} />
+  <g filter="url(#crayon)"><path d="M400 130 H500 Q520 130 520 150 V184 Q520 204 500 204 H470 L452 228 L446 204 H400 Q380 204 380 184 V150 Q380 130 400 130Z" fill="#fff" stroke="#3b2a2a" stroke-width="7" stroke-linejoin="round" /></g>
+  <g class="typing-dots" fill="#3b2a2a"><circle cx="412" cy="168" r="9" /><circle cx="450" cy="168" r="9" /><circle cx="488" cy="168" r="9" /></g>
+</CatBase>

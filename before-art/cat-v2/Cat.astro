@@ -1,0 +1,14 @@
+---
+/**
+ * <Cat pose="waving" size={160} />  — picks one of the pose files in this folder.
+ * Poses: waving, painting, envelope, box, diary, laptop, heart, sprout, angry, sunglasses.
+ * To use your own drawing for a pose, replace that pose's file (e.g. Waving.astro) with an <img>.
+ */
+import Waving from './Waving.astro'; import Painting from './Painting.astro'; import Envelope from './Envelope.astro';
+import Box from './Box.astro'; import Diary from './Diary.astro'; import Laptop from './Laptop.astro'; import Heart from './Heart.astro';
+import Sprout from './Sprout.astro'; import Angry from './Angry.astro'; import Sunglasses from './Sunglasses.astro';
+const poses = { waving: Waving, painting: Painting, envelope: Envelope, box: Box, diary: Diary, laptop: Laptop, heart: Heart, sprout: Sprout, angry: Angry, sunglasses: Sunglasses };
+const { pose = 'waving', ...rest } = Astro.props;
+const Pose = poses[pose] ?? Waving;
+---
+<Pose {...rest} />

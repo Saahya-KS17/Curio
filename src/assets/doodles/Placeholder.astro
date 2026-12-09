@@ -1,0 +1,24 @@
+---
+import MediumIcon from './MediumIcon.astro';
+// Soft watercolor placeholder art, labelled by medium. Used until real photos are added.
+const { medium = 'mixed', mediumName = '', icon = 'sparkle', iconImage = '', seed = 'x', label = '', class: cls = '' } = Astro.props;
+const palettes = {
+  painting: ['#f9d3dc', '#fbe9a6', '#d9cdf0'],
+  crochet: ['#fbd0b4', '#f9d3dc', '#fbe9a6'],
+  clay: ['#fbd0b4', '#cfe3c8', '#f9d3dc'],
+  mixed: ['#d9cdf0', '#cfe3c8', '#fbe9a6'],
+};
+const pal = palettes[medium] ?? palettes.mixed;
+let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const r = (n) => { h = (h * 1664525 + 1013904223) >>> 0; return (h % 1000) / 1000 * n; };
+const blobs = [0, 1, 2].map((i) => ({ x: 20 + r(60), y: 20 + r(60), rx: 28 + r(22), ry: 24 + r(22), rot: r(180), c: pal[i] }));
+
+---
+<div class={`ph ${cls}`} role="img" aria-label={`Placeholder art: ${label || mediumName}`}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="100" height="100" fill="#fff9ec" />
+    {blobs.map((b) => <ellipse cx={b.x} cy={b.y} rx={b.rx} ry={b.ry} transform={`rotate(${b.rot} ${b.x} ${b.y})`} fill={b.c} opacity=".75" />)}
+  </svg>
+  <div class="ph-icon"><MediumIcon medium={icon} image={iconImage} size={72} /></div>
+  <span class="ph-label">{mediumName}</span>
+</div>

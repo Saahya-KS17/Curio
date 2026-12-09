@@ -1,0 +1,33 @@
+{
+  "siteName": "Curio",
+  "tagline": "The Diary of a Whimsical Kid",
+  "description": "Paintings, crochet, clay and wearable art by Curio, a small multi-medium art studio in India. Browse the work, then DM me on Instagram.",
+  "contact": {
+    "email": "",
+    "whatsapp": "",
+    "whatsappCommunity": "",
+    "instagram": "curio.whimsylog",
+    "city": "Somewhere sunny, India"
+  },
+  "socials": [],
+  "showWorkshops": true,
+  "buttons": {
+    "instagram": "Message me on Instagram",
+    "whatsapp": "Message on WhatsApp",
+    "whatsappCommunity": "Join my WhatsApp community",
+    "email": "Email me"
+  },
+  "footer": {
+    "note": "Handmade in India",
+    "copyright": "Drawn with love ♡",
+    "instagramLabel": "Instagram"
+  },
+  "aboutShort": "I'm the kid behind Curio. I make paintings, crochet critters, clay pots and glittery collages. Come in, look around, and say hi!",
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "workshops": "Workshops",
+    "about": "About",
+    "contact": "Contact"
+  }
+}

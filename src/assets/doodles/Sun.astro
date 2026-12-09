@@ -1,0 +1,17 @@
+---
+const { class: cls = '', size = 120 } = Astro.props;
+const rays = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+<svg class={`sun ${cls}`} width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <g filter="url(#wobble)" stroke="var(--plum)" stroke-width="2.500" stroke-linecap="round">
+    <g class="sun-rays" style="transform-origin:60px 60px">
+      {rays.map((a) => <line x1="60" y1="8" x2="60" y2="19" transform={`rotate(${a} 60 60)`} stroke="var(--coral)" />)}
+    </g>
+    <circle cx="60" cy="60" r="31" fill="var(--yellow)" />
+    <ellipse class="eye" cx="49" cy="56" rx="3" ry="4" fill="var(--plum)" stroke="none" />
+    <ellipse class="eye" cx="71" cy="56" rx="3" ry="4" fill="var(--plum)" stroke="none" />
+    <ellipse cx="42" cy="67" rx="6" ry="4" fill="var(--pink)" stroke="none" opacity=".85" />
+    <ellipse cx="78" cy="67" rx="6" ry="4" fill="var(--pink)" stroke="none" opacity=".85" />
+    <path d="M51 68q9 9 18 0" fill="none" />
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+---
+// DORMANT: price + "Add to order slip" for an artwork. Only rendered when features.shop is true.
+const { art, medium } = Astro.props;
+const s = art.data.selling;
+const price = s?.price;
+const canBuy = !!(price && s?.available);
+const inr = (n: number) => '₹' + new Intl.NumberFormat('en-IN').format(n);
+---
+{price && <p class="price-big">{inr(price)}{!s.available && <small class="muted"> · not available right now</small>}</p>}
+{canBuy && <div class="btn-row"><button class="btn" type="button" data-add data-id={art.id} data-title={art.data.title} data-price={price} data-medium={medium.name} data-url={`/work/${art.id}/`}>Add to order slip</button></div>}

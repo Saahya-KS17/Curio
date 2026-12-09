@@ -1,0 +1,14 @@
+---
+import ArtImage from './ArtImage.astro';
+// Portfolio card: image, title, medium. Nothing about prices (see src/features/shop/ for the dormant shop).
+const { art, medium, i = 0 } = Astro.props;
+const d = art.data;
+const ar = ['4 / 5', '1 / 1', '3 / 4', '5 / 4'][i % 4]; // fixed shapes: calm masonry, no layout jump while photos load
+---
+<a class="art-card" href={`/work/${art.id}/`} style={`--i:${i % 5};--ar:${ar}`} data-medium={art.data.medium.id} data-text={`${d.title} ${medium.name} ${d.materials ?? ''}`.toLowerCase()}>
+  <figure class="polaroid tape" style={`--tape-r:${(i % 3) * 3 - 3}deg`}>
+    <div class="pic"><ArtImage art={art} medium={medium} /></div>
+    <figcaption>{d.title}</figcaption>
+    <div class="meta"><span>{medium.name}</span></div>
+  </figure>
+</a>

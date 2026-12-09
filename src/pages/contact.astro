@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from '../assets/doodles/cat/Cat.astro';
+import { site } from '../lib/site';
+import { features } from '../config/features';
+import { igDm, igProfile, igHandle, waCommunity, hasWhatsApp, workshopContact, email, hasEmail, mailLink } from '../lib/contact';
+import { getPage } from '../lib/pages';
+const { d } = await getPage('contact');
+const c = site.contact;
+const ws = workshopContact(d.workshopsMessage);
+const showWorkshops = features.workshops && (waCommunity || hasWhatsApp); // WhatsApp card appears once a WhatsApp link/number is added
+---
+<Base title={d.seoTitle} description={d.seoDescription}>
+  <section class="page-head wrap">
+    <Cat pose="envelope" size={130} />
+    <h1>{d.title}</h1><span class="squiggle"></span>
+    <p class="lede">{d.intro}</p>
+  </section>
+
+  <section class="wrap section narrow ways" style="padding-top:.5rem">
+    <div class="way main">
+      <h2>{d.igTitle}</h2>
+      <p>{d.igText}</p>
+      <a class="btn ig big-btn" href={igDm} target="_blank" rel="noopener noreferrer">{site.buttons.instagram}</a>
+      <p class="muted small-note"><a href={igProfile} target="_blank" rel="noopener noreferrer">@{igHandle}</a></p>
+    </div>
+    {showWorkshops && (
+      <div class="way">
+        <h2>{d.workshopsTitle}</h2>
+        <p>{d.workshopsText}</p>
+        <a class="btn wa" href={ws.href} target="_blank" rel="noopener noreferrer">{ws.label || site.buttons.whatsapp}</a>
+      </div>
+    )}
+    {hasEmail && (
+      <div class="way">
+        <h2>{d.emailTitle}</h2>
+        <p>{d.emailText}</p>
+        <a class="btn ghost" href={mailLink(d.emailSubject)}>{site.buttons.email}</a>
+        <p class="muted small-note">{email}</p>
+      </div>
+    )}
+  </section>
+
+  {site.socials.length > 0 && <p class="center" style="margin:0 0 .6rem">{site.socials.map((s: any, i: number) => <>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></>)}</p>}
+  {c.city && <p class="center muted" style="margin-bottom:2rem">{d.basedIn} {c.city}</p>}
+</Base>

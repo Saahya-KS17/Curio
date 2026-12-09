@@ -1,0 +1,263 @@
+# Decap CMS config — lets the owner edit content in a web dashboard at /admin
+# The site is hosted on Vercel, where /admin is redirected away: editing happens on the owner's computer via the local backend below,
+# then 'Publish my website.bat' pushes to GitHub and Vercel redeploys. The git-gateway backend is only used if the site ever moves to Netlify.
+backend:
+  name: git-gateway
+  branch: main
+
+# LOCAL EDITING: while `npm run cms` (decap-server) and `npm run dev` are running, /admin edits the files on this computer directly.
+# (The "Edit my website.bat" launcher starts both.) Online, the Git Gateway login is used instead.
+local_backend: true
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://curio-placeholder.example
+display_url: https://curio-placeholder.example
+
+collections:
+  # ───────────── Artworks ─────────────
+  - name: artworks
+    label: "Artworks"
+    label_singular: "Artwork"
+    folder: src/content/artworks
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: "Title", widget: string, hint: "The name of the piece." }
+      - { name: medium, label: "Category (medium)", widget: relation, collection: mediums, search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], hint: "Pick one. Need a new category? Add it under 'Categories (mediums)' first." }
+      - name: images
+        label: "Photos"
+        widget: list
+        required: false
+        default: []
+        hint: "The first photo is the cover. Add process / detail / finished shots too. With no photos, a soft doodle is shown."
+        summary: "{{fields.caption}} {{fields.alt}}"
+        fields:
+          - { name: image, label: "Photo", widget: image }
+          - { name: alt, label: "Describe the photo (for people using screen readers)", widget: string, hint: "e.g. 'Blue teapot with a wobbly spout on a wooden table'" }
+          - { name: caption, label: "Label (optional: Process / Detail / Finished)", widget: string, required: false }
+      - { name: cover, label: "Cover photo (optional)", widget: image, required: false, hint: "Leave empty to use the first photo." }
+      - { name: body, label: "Description (optional)", widget: markdown, required: false, hint: "A few lines about the piece or the story behind it." }
+      - { name: year, label: "Year made (optional)", widget: number, value_type: int, required: false }
+      - { name: size, label: "Size (optional)", widget: string, required: false }
+      - { name: materials, label: "Materials (optional)", widget: string, required: false }
+      - { name: featured, label: "Show on the Home page?", widget: boolean, default: false, hint: "Featured pieces appear first in 'Selected work'." }
+      - { name: date, label: "Date added", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Newest first on the Work page." }
+      - name: selling
+        label: "Selling (not live yet)"
+        widget: object
+        collapsed: true
+        required: false
+        hint: "You can fill these in any time. Nothing here is shown on the website until selling is switched on (see TURNING-ON-THE-SHOP.md)."
+        fields:
+          - { name: price, label: "Price in ₹ (numbers only)", widget: number, value_type: int, min: 0, required: false }
+          - { name: available, label: "Available to buy?", widget: boolean, default: false }
+
+  # ───────────── Categories (mediums) ─────────────
+  - name: mediums
+    label: "Categories (mediums)"
+    label_singular: "Category"
+    folder: src/content/mediums
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{name}}"
+    fields:
+      - { name: name, label: "Name", widget: string, hint: "e.g. Embroidery. It appears in the filters, on the Home page and in the Artwork dropdown." }
+      - { name: order, label: "Order (small numbers first)", widget: number, value_type: int, default: 50 }
+      - { name: icon, label: "Little picture", widget: select, default: sparkle, options: [{ label: "Paint palette", value: painting }, { label: "Yarn ball", value: crochet }, { label: "Clay pot", value: clay }, { label: "Plant (mixed media)", value: mixed }, { label: "Folder", value: portfolio }, { label: "Star", value: sparkle }] }
+      - { name: iconImage, label: "Or upload your own picture (optional)", widget: image, required: false }
+      - { name: blurb, label: "Short description (optional)", widget: string, required: false }
+
+  # ───────────── Page wording (everything written on the pages) ─────────────
+  - name: pages
+    label: "Page wording"
+    files:
+      - name: home
+        label: "Home page"
+        file: src/content/pages/home.md
+        fields:
+          - { name: seoTitle, label: "Browser tab / Google title", widget: string, required: false, hint: "Leave empty to use the site name + tagline." }
+          - { name: seoDescription, label: "Google description", widget: text, required: false, hint: "Shown under the title in Google results." }
+          - { name: heroIntro, label: "Intro line under the logo", widget: string }
+          - { name: heroPrimaryButton, label: "Main button", widget: string }
+          - { name: heroSecondaryButton, label: "Second button", widget: string }
+          - { name: selectedTitle, label: "Title of the Selected work strip", widget: string }
+          - { name: selectedButton, label: "Button under the strip", widget: string }
+          - { name: makeTitle, label: "Title of the categories section", widget: string }
+          - { name: aboutTitle, label: "Title of the short about box", widget: string }
+          - { name: aboutButton, label: "Link to the About page", widget: string }
+          - { name: helloTitle, label: "Title of the contact section", widget: string }
+          - { name: helloText, label: "Text above the contact buttons", widget: text }
+
+      - name: about
+        label: "About page"
+        file: src/content/pages/about.md
+        fields:
+          - { name: seoTitle, label: "Browser tab / Google title", widget: string, required: false, hint: "e.g. About" }
+          - { name: seoDescription, label: "Google description", widget: text, required: false, hint: "Shown under the title in Google results." }
+          - { name: title, label: "Page heading", widget: string }
+          - { name: body, label: "My story", widget: markdown, hint: "Write freely: blank line = new paragraph, **bold**, *italic*, headings and links all work." }
+          - { name: contactTitle, label: "Heading above the contact buttons", widget: string }
+          - { name: contactText, label: "Text above the contact buttons", widget: text }
+          - { name: contactMessage, label: "Email message prefilled from this page", widget: string }
+          - { name: workButton, label: "Link to the Work page", widget: string }
+
+      - name: work
+        label: "Work page"
+        file: src/content/pages/work.md
+        fields:
+          - { name: seoTitle, label: "Browser tab / Google title", widget: string, required: false, hint: "e.g. Work" }
+          - { name: seoDescription, label: "Google description", widget: text, required: false, hint: "Shown under the title in Google results." }
+          - { name: title, label: "Page heading", widget: string }
+          - { name: intro, label: "One-line intro", widget: string }
+          - { name: messageButton, label: "Message button (top and bottom)", widget: string }
+          - { name: allFilter, label: "Label of the everything filter", widget: string }
+          - { name: searchLabel, label: "Search box label (for screen readers)", widget: string }
+          - { name: searchPlaceholder, label: "Search box hint", widget: string }
+          - { name: emptyNote, label: "Message when a search finds nothing", widget: string }
+          - { name: emptyLink, label: "Link text next to that message", widget: string }
+          - { name: askButton, label: "Button on each artwork (Ask about this piece)", widget: string }
+          - { name: askMessage, label: "Message copied for the Instagram DM", widget: string, hint: "The piece name and link are added after this. Visitors paste it into the chat." }
+          - { name: askHint, label: "Small note under that button", widget: string, required: false }
+          - { name: askOther, label: "Words before the email link (only shows once you add an email)", widget: string }
+          - { name: askEmail, label: "Email link text", widget: string, required: false }
+          - { name: descriptionTitle, label: "Heading above the artwork description", widget: string }
+          - { name: photosTitle, label: "Heading above the photo strip", widget: string }
+          - { name: moreTitle, label: "Heading above similar works", widget: string }
+          - { name: factMedium, label: "Label: medium", widget: string }
+          - { name: factMaterials, label: "Label: materials", widget: string }
+          - { name: factSize, label: "Label: size", widget: string }
+          - { name: factYear, label: "Label: year", widget: string }
+
+      - name: contact
+        label: "Contact page"
+        file: src/content/pages/contact.md
+        fields:
+          - { name: seoTitle, label: "Browser tab / Google title", widget: string, required: false, hint: "e.g. Contact" }
+          - { name: seoDescription, label: "Google description", widget: text, required: false, hint: "Shown under the title in Google results." }
+          - { name: title, label: "Page heading", widget: string }
+          - { name: intro, label: "Intro text", widget: text }
+          - { name: igTitle, label: "Instagram box: heading", widget: string }
+          - { name: igText, label: "Instagram box: text", widget: text }
+          - { name: workshopsTitle, label: "Workshops box: heading (shows once WhatsApp is added)", widget: string }
+          - { name: workshopsText, label: "Workshops box: text", widget: text }
+          - { name: workshopsMessage, label: "Workshops box: WhatsApp message (used with a phone number)", widget: string }
+          - { name: emailTitle, label: "Email box: heading (shows once an email is added)", widget: string }
+          - { name: emailText, label: "Email box: text", widget: text }
+          - { name: emailSubject, label: "Email subject filled in for them", widget: string }
+          - { name: basedIn, label: "Words before your city", widget: string }
+
+      - name: workshops
+        label: "Workshops page and Home section"
+        file: src/content/pages/workshops.md
+        fields:
+          - { name: seoTitle, label: "Browser tab / Google title", widget: string, required: false, hint: "e.g. Workshops" }
+          - { name: seoDescription, label: "Google description", widget: text, required: false, hint: "Shown under the title in Google results." }
+          - { name: title, label: "Page heading", widget: string }
+          - { name: eyebrow, label: "Little line above the heading", widget: string }
+          - { name: intro, label: "Intro text", widget: text }
+          - { name: upcomingTitle, label: "Heading above upcoming workshops", widget: string }
+          - { name: comingSoonTitle, label: "Heading when there are no upcoming workshops", widget: string }
+          - { name: comingSoonText, label: "Text when there are no upcoming workshops", widget: text }
+          - { name: askButton, label: "Workshops button text (opens WhatsApp once added, Instagram until then)", widget: string }
+          - { name: askMessage, label: "WhatsApp message (used with a phone number)", widget: string }
+          - { name: joinButton, label: "Button on each workshop", widget: string }
+          - { name: whatsIncluded, label: "Heading above what is included", widget: string }
+          - { name: fullyBooked, label: "Text when a workshop is full", widget: string }
+          - { name: pastTitle, label: "Heading above past workshops", widget: string }
+          - { name: homeTitle, label: "Heading of the Home page section", widget: string }
+          - { name: homeButton, label: "Button in the Home page section", widget: string }
+
+      - name: notfound
+        label: "'Page not found' page"
+        file: src/content/pages/notfound.md
+        fields:
+          - { name: seoTitle, label: "Browser tab title", widget: string }
+          - { name: eyebrow, label: "Little line above the heading", widget: string }
+          - { name: title, label: "Heading", widget: string }
+          - { name: text, label: "Text", widget: text }
+          - { name: button, label: "Button", widget: string }
+
+  # ───────────── Workshops ─────────────
+  # Add workshops any time. They only appear on the website once "Show Workshops on my website" is switched on (Site settings).
+  - name: workshops
+    label: "Workshops"
+    label_singular: "Workshop"
+    folder: src/content/workshops
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: title, label: "Workshop name", widget: string }
+      - { name: medium, label: "Category", widget: relation, collection: mediums, search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"] }
+      - { name: date, label: "Date", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", hint: "Workshops with a past date move to 'Past workshops' by themselves." }
+      - { name: time, label: "Time (e.g. 4:00 – 6:00 PM)", widget: string, required: false }
+      - { name: online, label: "Online workshop?", widget: boolean, default: false }
+      - { name: venue, label: "Where (place, or the meeting link if online)", widget: string, required: false }
+      - { name: price, label: "Price per seat in ₹ (optional)", widget: number, value_type: int, required: false, hint: "Leave empty to show no price." }
+      - { name: seats, label: "Total seats", widget: number, value_type: int, default: 10 }
+      - { name: seatsLeft, label: "Seats left (optional)", widget: number, value_type: int, required: false }
+      - { name: includes, label: "What's included", widget: list, field: { name: item, label: "Item", widget: string }, default: [], required: false }
+      - { name: body, label: "Description", widget: markdown, required: false }
+
+  # ───────────── Site settings ─────────────
+  - name: settings
+    label: "Site settings"
+    files:
+      - name: settings
+        label: "Contact, menu & switches"
+        file: src/data/settings.json
+        fields:
+          - { name: showWorkshops, label: "Show Workshops on my website", widget: boolean, default: false, hint: "Turn on to add the Workshops page, tab and Home section." }
+          - { name: siteName, label: "Site name", widget: string }
+          - { name: tagline, label: "Tagline (under the logo)", widget: string }
+          - { name: description, label: "Default description (for Google)", widget: text }
+          - { name: aboutShort, label: "Short about (shown on the Home page)", widget: text }
+          - name: contact
+            label: "Contact details"
+            widget: object
+            fields:
+              - { name: instagram, label: "Instagram handle (without @) - the main way people reach you", widget: string }
+              - { name: whatsappCommunity, label: "WhatsApp community invite link (for workshops)", widget: string, required: false, hint: "Paste the invite link from WhatsApp, it starts with https://chat.whatsapp.com/ . Leave empty to hide." }
+              - { name: whatsapp, label: "WhatsApp business number (for workshops)", widget: string, required: false, hint: "Country code + number, e.g. 919876543210. Leave empty to hide." }
+              - { name: email, label: "Email (for brands, cafés & collaborations)", widget: string, required: false, hint: "Leave empty to hide." }
+              - { name: city, label: "City", widget: string, required: false }
+          - name: socials
+            label: "Other social links"
+            widget: list
+            required: false
+            default: []
+            fields:
+              - { name: label, label: "Name (e.g. Pinterest)", widget: string }
+              - { name: url, label: "Link", widget: string }
+          - name: buttons
+            label: "Contact button words"
+            widget: object
+            fields:
+              - { name: instagram, label: "Instagram button", widget: string }
+              - { name: whatsappCommunity, label: "WhatsApp community button", widget: string }
+              - { name: whatsapp, label: "WhatsApp button (used when only a number is set)", widget: string }
+              - { name: email, label: "Email button", widget: string }
+          - name: nav
+            label: "Menu / tab names"
+            widget: object
+            fields:
+              - { name: home, label: "Home", widget: string }
+              - { name: work, label: "Work", widget: string }
+              - { name: workshops, label: "Workshops", widget: string }
+              - { name: about, label: "About", widget: string }
+              - { name: contact, label: "Contact", widget: string }
+          - name: footer
+            label: "Footer words"
+            widget: object
+            fields:
+              - { name: note, label: "Line under the footer logo", widget: string }
+              - { name: instagramLabel, label: "Word before the Instagram handle", widget: string }
+              - { name: copyright, label: "Closing line after ©", widget: string }

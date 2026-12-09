@@ -1,0 +1,25 @@
+---
+const path = Astro.url.pathname;
+const is = (h: string) => (h === '/' ? path === '/' : path.startsWith(h) || (h === '/work/' && path.startsWith('/work/')));
+import { nav as tabs } from '../lib/site';
+---
+<nav class="tabbar" aria-label="Main">
+  <ul>
+    {tabs.map((t) => (
+      <li>
+        <a href={t.href} aria-current={is(t.href) ? 'page' : undefined} class:list={[{ on: is(t.href) }]}>
+          <span class="ti" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              {t.icon === 'home' && <><path d="M4.5 15.5 L16 5.5 L27.5 15.2" /><path d="M7.5 14 V26.5 H24.6 V13.8" /><path d="M13.2 26.4 V19 Q16 16.4 18.8 19 V26.4" /></>}
+              {t.icon === 'work' && <><path d="M5 17.2 Q4.6 6.8 15.4 5.6 Q27.6 5.8 26.6 15.4 Q26.2 21.4 20.4 20.6 Q17 20.4 17.6 24 Q18 27.4 13 26.8 Q5.4 26.2 5 17.2Z" /><circle cx="11" cy="12" r="1.6" fill="currentColor" stroke="none" /><circle cx="16.4" cy="9.6" r="1.6" fill="currentColor" stroke="none" /><circle cx="21.4" cy="12.6" r="1.6" fill="currentColor" stroke="none" /></>}
+              {t.icon === 'workshops' && <><path d="M16 27 Q15.4 20 16.2 14.6" /><path d="M16.2 17.4 Q8.2 17.8 6.4 8.6 Q14.4 8.4 16.2 17.4Z" /><path d="M16.4 14.8 Q17 7 26 6.4 Q26.6 13.6 16.4 14.8Z" /><path d="M10.5 27 H21.8" /></>}
+              {t.icon === 'about' && <><path d="M6.4 14.4 L6 5.4 L12.4 9.4 Q16 8.6 19.6 9.4 L26 5.4 L25.6 14.6 Q28 19 25.2 23.4 Q21 28 16 27.8 Q11 28 6.8 23.4 Q4 19 6.4 14.4Z" /><circle cx="12.2" cy="17.6" r="1.3" fill="currentColor" stroke="none" /><circle cx="19.8" cy="17.6" r="1.3" fill="currentColor" stroke="none" /><path d="M14.4 20.4 Q16 22 17.6 20.4" /></>}
+              {t.icon === 'mail' && <><path d="M4.6 8.4 Q16 7.4 27.4 8.2 Q28 16 27.2 24 Q16 25 4.8 24 Q4 16 4.6 8.4Z" /><path d="M4.8 9 Q16 18.2 27.2 8.8" /></>}
+            </svg>
+          </span>
+          <span class="tl">{t.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

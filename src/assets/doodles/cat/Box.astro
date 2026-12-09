@@ -1,0 +1,13 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" tail={false} size={size} class={cls} label="Curio the cat peeking out of a cardboard box">
+  <g filter="url(#crayon)">
+    <path d="M150 404 L124 360 L190 388Z" fill="#d9a56e" stroke="#3b2a2a" stroke-width="7" stroke-linejoin="round" /><path d="M452 404 L478 360 L412 388Z" fill="#c68b52" stroke="#3b2a2a" stroke-width="7" stroke-linejoin="round" />
+    <path d="M150 400 H452 V496 Q452 508 440 508 H162 Q150 508 150 496Z" fill="#d9a56e" filter="url(#grain)" /><path d="M150 400 H452 V496 Q452 508 440 508 H162 Q150 508 150 496Z" fill="none" stroke="#3b2a2a" stroke-width="9" stroke-linejoin="round" />
+    <circle cx="300" cy="452" r="26" fill="none" stroke="#a46d3f" stroke-width="6" /><path d="M276 430 L280 414 M324 430 L320 414" fill="none" stroke="#a46d3f" stroke-width="6" stroke-linecap="round" />
+  </g>
+  <Arm x={226} y={402} r={22} /><Arm x={376} y={402} r={22} />
+  <g fill="none" stroke="#3b2a2a" stroke-width="6" stroke-linecap="round" filter="url(#crayon)"><path d="M470 220 L490 196 M488 250 L520 240 M452 188 L458 160" /></g>
+</CatBase>

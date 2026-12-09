@@ -1,0 +1,15 @@
+# Old pages → the closest page that exists now (Netlify)
+/studio         /work/      301
+/studio/        /work/      301
+/shop           /work/      301
+/shop/          /work/      301
+/commissions    /contact/   301
+/commissions/   /contact/   301
+/work-with-me   /contact/   301
+/work-with-me/  /contact/   301
+/work/print     /work/      301
+/work/print/    /work/      301
+/portfolio/*    /work/:splat 301
+/portfolio      /work/      301
+/journal/*      /           301
+/journal        /           301

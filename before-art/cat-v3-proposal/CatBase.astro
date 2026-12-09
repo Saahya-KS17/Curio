@@ -1,0 +1,83 @@
+---
+/**
+ * Curio the cat — MASTER drawing (v3, hand-drawn look). Every pose in this folder wraps this file.
+ * Identity marks: coral paint-splash over the LEFT ear, yellow star on the forehead,
+ * lavender painter's beret, blue-paint-dipped tail tip.
+ *
+ * Props: face = smile | happy | wink | grumpy | shades   beret = true/false   tail = true/false
+ * Slots: "back" (drawn behind the body), default (arms & props, drawn in front).
+ *
+ * The shapes are made from a few hand-placed points (see Ink.astro + src/lib/sketch.ts),
+ * then the shared "crayon" filter adds wobble, fuzzy edges and pencil grain.
+ * Want to swap in your own drawing? Replace the pose files with an <img> — see HOW-TO-UPDATE.md.
+ */
+import Ink from './Ink.astro';
+import { blobPts, hatch, smooth, jitter, line } from '../../../lib/sketch';
+const { face = 'smile', beret = true, tail = true, size = 160, class: cls = '', label = 'Curio the cat' } = Astro.props;
+const ink = '#3b2a2a';
+const cream = '#fff8ee';
+const head = blobPts(100, 99, 73, 47, 14, 0.04, 3);
+const body = blobPts(100, 158, 35, 25, 10, 0.05, 5);
+const footL = blobPts(74, 178, 14, 8.5, 8, 0.06, 7);
+const footR = blobPts(126, 178, 14, 8.5, 8, 0.06, 8);
+const earL = [[33, 88], [35, 54], [41, 33], [51, 27], [66, 36], [88, 56], [74, 82]] as [number, number][];
+const earR = [[168, 90], [171, 50], [160, 27], [150, 31], [133, 42], [112, 58], [128, 82]] as [number, number][];
+const innerR = [[158, 66], [160, 46], [152, 38], [140, 48]] as [number, number][];
+const splash = [[44, 32], [60, 26], [76, 38], [88, 54], [78, 58], [74, 68], [64, 62], [56, 74], [47, 64], [40, 52], [38, 42]] as [number, number][];
+const star = [[100, 62], [104, 73], [115, 76], [105, 80], [102, 92], [97, 81], [86, 77], [96, 73]] as [number, number][];
+const hat = [[72, 62], [68, 50], [82, 39], [102, 35], [122, 38], [134, 50], [128, 61], [104, 66]] as [number, number][];
+const tailD = 'M132 166 Q178 172 180 132 Q181 110 164 114';
+const shade = hatch(112, 104, 56, 40, 6.2, -50, 4);
+---
+<svg class={`curio-cat ${cls}`} viewBox="0 0 200 200" width={size} height={size} role="img" aria-label={label} overflow="visible">
+  <defs>
+    <clipPath id="ccHead"><path d={smooth(head)} /></clipPath>
+  </defs>
+  <g filter="url(#crayon)" stroke={ink} stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <slot name="back" />
+    {tail && (
+      <g class="cat-tail" style="transform-box:view-box;transform-origin:134px 164px">
+        <path pathLength="100" d={tailD} fill="none" stroke={ink} stroke-width="16" />
+        <path pathLength="100" d={tailD} fill="none" stroke={cream} stroke-width="8" stroke-dasharray="76 100" />
+        <path pathLength="100" d={tailD} fill="none" stroke="#86b7e8" stroke-width="8.5" stroke-dasharray="0 74 26" />
+        <path pathLength="100" d={tailD} fill="none" stroke="#5f93cf" stroke-width="2" stroke-dasharray="0 78 14" opacity=".6" transform="translate(1 1.4)" />
+      </g>
+    )}
+    <Ink pts={footL} fill={cream} seed={21} w={4} />
+    <Ink pts={footR} fill={cream} seed={22} w={4} />
+    <Ink pts={body} fill={cream} seed={23} w={4.2} />
+    <Ink pts={earL} fill={cream} seed={31} w={4.4} tension={0.4} />
+    <Ink pts={earR} fill={cream} seed={32} w={4.4} tension={0.4} />
+    <path d={smooth(innerR, true, 0.4)} fill="#f4b6c0" stroke="none" opacity=".9" />
+    <Ink pts={head} fill={cream} seed={41} w={4.8} jit={1.4} />
+    <!-- colored-pencil shading on one side -->
+    <g clip-path="url(#ccHead)"><path d={shade} fill="none" stroke="#e8c9ad" stroke-width="2.2" opacity=".9" /></g>
+    <!-- coral paint splash over the LEFT ear (colour goes over the line) -->
+    <g stroke="none" fill="#ec7a5c">
+      <path d={smooth(splash, true, 0.45)} />
+      <circle cx="92" cy="68" r="3.4" /><circle cx="52" cy="82" r="2.6" /><circle cx="38" cy="70" r="2.2" />
+    </g>
+    <!-- face -->
+    {face === 'smile' && <g><path d="M64 112 q4 -5 9 0 q-4 5 -9 0Z" fill={ink} stroke="none" /><path d="M127 112 q4 -5 9 0 q-4 5 -9 0Z" fill={ink} stroke="none" /><path d="M91 119 Q95 127 100 120 Q105 127 109 119" fill="none" stroke-width="3.4" /><path d="M97 114 q3 -2 6 0 q-3 3 -6 0Z" fill="#e8798c" stroke="none" /></g>}
+    {face === 'happy' && <g fill="none" stroke-width="4"><path d="M62 114 Q69 104 77 113" /><path d="M123 113 Q131 104 138 114" /><path d="M89 118 Q100 136 111 118Z" fill="#ee8a9f" stroke-width="3.2" /><path d="M96 126 Q100 130 104 126" stroke="#c0485f" stroke-width="2" /></g>}
+    {face === 'wink' && <g><path d="M64 112 q4 -5 9 0 q-4 5 -9 0Z" fill={ink} stroke="none" /><path d="M125 114 Q131 106 138 112" fill="none" stroke-width="4" /><path d="M91 119 Q95 127 100 120 Q105 127 109 119" fill="none" stroke-width="3.4" /><path d="M97 114 q3 -2 6 0 q-3 3 -6 0Z" fill="#e8798c" stroke="none" /></g>}
+    {face === 'grumpy' && <g fill="none" stroke-width="4"><path d="M60 103 L80 111 L62 118" /><path d="M140 103 L120 111 L138 118" /><path d="M82 118 Q100 114 118 118 L112 142 Q100 146 88 142Z" fill="#ee8a9f" stroke-width="3.4" /><path d="M94 124 H106" stroke="#fff" stroke-width="3" /></g>}
+    {face === 'shades' && <g><path d="M56 100 Q74 97 93 102 L91 116 Q90 126 74 125 Q58 124 57 113Z" fill={ink} stroke-width="3" /><path d="M107 102 Q126 97 144 100 L143 113 Q142 124 126 125 Q110 126 109 116Z" fill={ink} stroke-width="3" /><path d="M93 104 Q100 101 107 104" fill="none" stroke-width="3.4" /><path d="M64 106 L72 104 M116 106 L124 104" stroke="#fff" stroke-width="2.4" /><path d="M91 133 Q95 139 100 133 Q105 139 109 133" fill="none" stroke-width="3.2" /></g>}
+    <!-- soft, fuzzy blush -->
+    <g stroke="none" fill="#f59aaa" opacity=".85" filter="url(#blush)"><ellipse cx="53" cy="124" rx="11" ry="7" /><ellipse cx="147" cy="124" rx="11" ry="7" /></g>
+    <!-- whiskers -->
+    <g fill="none" stroke-width="2.6" opacity=".9"><path d={line(30, 112, 12, 106, 2, 3)} /><path d={line(31, 124, 14, 129, 2, 4)} /><path d={line(170, 112, 188, 106, 2, 5)} /><path d={line(169, 124, 186, 129, 2, 6)} /></g>
+    <!-- forehead star -->
+    <Ink pts={star} fill="#f7d774" w={2.8} seed={51} jit={0.8} tension={0.15} />
+    <!-- beret -->
+    {beret && (
+      <g transform="rotate(-6 102 50)">
+        <path d="M103 34 Q104 24 112 26" fill="none" stroke-width="4.2" />
+        <Ink pts={hat} fill="#c7b8e6" w={4.2} seed={61} jit={1.2} />
+        <path d="M76 46 Q92 38 110 41" fill="none" stroke={cream} stroke-width="3" opacity=".85" />
+        <path d={hatch(100, 50, 36, 14, 5, -40, 9)} fill="none" stroke="#a592cf" stroke-width="1.8" opacity=".8" />
+      </g>
+    )}
+    <slot />
+  </g>
+</svg>

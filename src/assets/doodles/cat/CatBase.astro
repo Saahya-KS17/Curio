@@ -1,0 +1,56 @@
+---
+/**
+ * Curio the cat — MASTER drawing, matching design-samples/cat-approved.html (the owner-approved look).
+ * Every pose in this folder wraps this file. Coordinates are the sample's own (viewBox below).
+ * Identity marks: coral paint-splash over the LEFT ear, yellow star on the forehead,
+ * lavender painter's beret, blue-dipped tail.
+ *
+ * Look: 9px #3b2a2a outlines, the shared `crayon` filter (wobble + rough edge), the shared `grain`
+ * filter on fills, blurred pink blush. The filters are defined once in src/layouts/Base.astro.
+ *
+ * Props: face = smile | happy | wink | grumpy | shades   beret = true/false   tail = true/false
+ * Slots: "back" (behind the body), default (arms & props, drawn in front).
+ */
+const { face = 'smile', beret = true, tail = true, size = 160, class: cls = '', label = 'Curio the cat' } = Astro.props;
+const ink = '#3b2a2a';
+const bodyFilter = size >= 160 ? 'url(#grain)' : undefined; // grain makes small cats look dirty: skip it under 160px, keep the crayon outline
+const BODY = 'M168 318 C160 270 168 232 182 206 C186 190 190 172 199 170 C210 170 232 196 245 208 C280 196 320 196 355 208 C368 195 392 172 402 174 C410 178 414 205 418 222 C434 250 440 290 432 322 C446 360 452 410 440 450 C432 478 400 486 372 484 C330 490 270 490 228 486 C190 484 160 476 156 446 C150 410 156 360 168 318 Z';
+const TAIL = 'M432 455 C485 452 510 415 492 388 C482 372 462 378 466 394';
+---
+<svg class={`curio-cat ${cls}`} viewBox="70 95 500 450" width={size} height={Math.round(size * 450 / 500)} role="img" aria-label={label} overflow="visible">
+  <slot name="back" />
+  {tail && (
+    <g class="cat-tail" filter="url(#crayon)" style="transform-box:view-box;transform-origin:440px 455px">
+      <path d={TAIL} fill="none" stroke={ink} stroke-width="34" stroke-linecap="round" />
+      <path d={TAIL} fill="none" stroke="#fffdf8" stroke-width="20" stroke-linecap="round" />
+      <path d="M488 384 C480 374 466 378 466 394" fill="none" stroke="#8cc4e6" stroke-width="20" stroke-linecap="round" />
+    </g>
+  )}
+  <g filter="url(#crayon)">
+    <path d={BODY} fill="#fffdf8" filter={bodyFilter} />
+    <path d="M186 214 C180 192 196 170 210 180 C226 176 244 194 240 214 C236 232 206 238 186 214 Z" fill="#ec7a5c" opacity=".92" />
+    <circle cx="176" cy="240" r="5" fill="#ec7a5c" /><circle cx="252" cy="228" r="3.5" fill="#ec7a5c" />
+    <path d={BODY} fill="none" stroke={ink} stroke-width="9" stroke-linejoin="round" />
+    <path d="M236 486 q12 -16 26 0 M334 486 q12 -16 26 0" fill="none" stroke={ink} stroke-width="7" stroke-linecap="round" />
+    <path d="M258 450 q11 13 22 0 M322 450 q11 13 22 0" fill="none" stroke={ink} stroke-width="6" stroke-linecap="round" />
+  </g>
+  {beret && (
+    <g filter="url(#crayon)">
+      <ellipse cx="338" cy="196" rx="64" ry="25" transform="rotate(-9 338 196)" fill="#c7b8e6" />
+      <ellipse cx="338" cy="196" rx="64" ry="25" transform="rotate(-9 338 196)" fill="none" stroke={ink} stroke-width="8" />
+      <path d="M340 172 q2 -14 12 -16" fill="none" stroke={ink} stroke-width="8" stroke-linecap="round" />
+      <path d="M296 200 q30 8 72 -6" fill="none" stroke="#a796d4" stroke-width="5" stroke-linecap="round" />
+    </g>
+  )}
+  <path d="M300 236 l5 -13 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5z" fill="#f7c948" stroke={ink} stroke-width="3.5" stroke-linejoin="round" filter="url(#crayon)" />
+  <g fill="#f6a5b5" opacity=".85" filter="url(#soft)"><ellipse cx="236" cy="326" rx="20" ry="12" /><ellipse cx="368" cy="326" rx="20" ry="12" /></g>
+  <g filter="url(#crayon)" stroke={ink} stroke-linecap="round" stroke-linejoin="round">
+    {face === 'smile' && <g><g class="cat-blink" fill={ink} stroke="none"><ellipse cx="264" cy="302" rx="9" ry="10" /><ellipse cx="340" cy="302" rx="9" ry="10" /></g><path d="M286 318 q8 12 16 0 q8 12 16 0" fill="none" stroke-width="6" /></g>}
+    {face === 'happy' && <g fill="none" stroke-width="7"><path d="M250 308 Q264 288 278 308" /><path d="M326 308 Q340 288 354 308" /><path d="M284 318 Q302 346 320 318Z" fill="#ee8a9f" stroke-width="5" /></g>}
+    {face === 'wink' && <g><ellipse cx="264" cy="302" rx="9" ry="10" fill={ink} stroke="none" /><path d="M326 306 Q340 292 354 304" fill="none" stroke-width="7" /><path d="M286 318 q8 12 16 0 q8 12 16 0" fill="none" stroke-width="6" /></g>}
+    {face === 'grumpy' && <g fill="none" stroke-width="7"><path d="M246 288 L278 302 L248 316" /><path d="M356 288 L324 302 L354 316" /><path d="M280 322 Q302 314 324 322 L316 350 Q302 356 288 350Z" fill="#ee8a9f" stroke-width="5" /></g>}
+    {face === 'shades' && <g><path d="M240 290 Q264 284 290 292 L288 316 Q284 330 262 328 Q242 326 240 312Z" fill={ink} stroke-width="5" /><path d="M314 292 Q340 284 364 290 L362 312 Q360 326 340 328 Q318 330 316 316Z" fill={ink} stroke-width="5" /><path d="M290 296 Q302 290 314 296" fill="none" stroke-width="6" /><path d="M252 298 L266 295 M326 298 L340 295" stroke="#fff" stroke-width="4" /><path d="M286 342 q8 12 16 0 q8 12 16 0" fill="none" stroke-width="6" /></g>}
+    <g stroke-width="6"><path d="M182 298 L148 290" /><path d="M184 318 L150 322" /><path d="M420 298 L454 290" /><path d="M418 318 L452 322" /></g>
+  </g>
+  <slot />
+</svg>

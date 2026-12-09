@@ -1,0 +1,171 @@
+---
+import CatBase from '../assets/doodles/cat/CatBase.astro';
+import Sunglasses from '../assets/doodles/cat/Sunglasses.astro';
+const planks = [548, 584, 622, 662];
+---
+<div class="scene-wrap studio-wrap" data-scene="studio">
+  <p class="room-hint">← swipe the room sideways →</p>
+  <div class="room-scroll">
+    <svg class="scene room" viewBox="0 0 1000 700" role="group" aria-label="Curio's Studio, a cozy room. Everything is a link: the armchair and yarn basket lead to Crochet, the desk with the watercolor palette to Paintings, the clay shelf to Clay and Pottery, the pinboard to Mixed Media, the gallery wall to the full Portfolio, the diary on the floor to the Journal, and the door leads back outside to the cottage." xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="roomSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-a" /><stop offset="1" class="sky-b" /></linearGradient>
+        <radialGradient id="roomLamp"><stop offset="0" stop-color="#ffdc82" stop-opacity=".9" /><stop offset="1" stop-color="#ffdc82" stop-opacity="0" /></radialGradient>
+        <pattern id="wallDots" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.600" fill="#fffdf8" opacity=".55" /><circle cx="33" cy="32" r="2.600" fill="#f6b5c0" opacity=".7" /></pattern>
+        <clipPath id="winGlass"><rect x="386" y="74" width="152" height="182" rx="4" /></clipPath>
+      </defs>
+
+      <!-- room shell -->
+      <rect width="1000" height="540" class="r-wall" /><rect width="1000" height="540" fill="url(#wallDots)" />
+      <rect y="520" width="1000" height="180" class="r-floor" />
+      <g filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-10 522 H1010" fill="none" /><rect x="-10" y="498" width="1020" height="24" fill="#fff6e6" />
+        <path d={planks.map((y) => `M-10 ${y}H1010`).join('')} fill="none" stroke-width="2.600" opacity=".35" />
+        <path d="M120 522 V700 M330 522 V560 M690 522 V560 M880 522 V700" fill="none" stroke-width="2.600" opacity=".3" />
+      </g>
+
+      <!-- WINDOW (day/night sky) -->
+      <g filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="372" y="60" width="180" height="212" rx="10" fill="#fff6e6" />
+        <rect x="386" y="74" width="152" height="182" rx="4" fill="url(#roomSky)" />
+        <g clip-path="url(#winGlass)">
+          <g class="stars" fill="#fff6c8" stroke="none"><circle cx="410" cy="96" r="2.600" /><circle cx="470" cy="88" r="2.200" /><circle cx="510" cy="124" r="2.600" /><circle cx="430" cy="150" r="2" /></g>
+          <circle class="sun" cx="500" cy="118" r="20" fill="#f7d774" /><path class="moon" d="M502 98 A22 22 0 1 0 502 142 A17 17 0 1 1 502 98Z" fill="#fff3c4" />
+          <path d="M380 232 Q430 190 470 220 Q510 196 546 226 V262 H380Z" fill="#a8c69a" />
+          <circle cx="420" cy="214" r="12" fill="#8fbb86" /><rect x="418" y="220" width="4" height="14" fill="#c98f5a" stroke-width="2" />
+        </g>
+        <path d="M462 74 V256 M386 164 H538" fill="none" />
+        <rect x="360" y="266" width="204" height="14" rx="4" fill="#c98f5a" />
+        <!-- curtains -->
+        <path d="M378 66 Q372 160 384 250 Q398 220 404 140 Q408 96 394 66Z" fill="#c7b8e6" />
+        <path d="M546 66 Q552 160 540 250 Q526 220 520 140 Q516 96 530 66Z" fill="#c7b8e6" />
+        <path d="M388 70 Q392 150 392 220 M536 70 Q532 150 532 220" fill="none" stroke-width="2" opacity=".4" />
+        <!-- sill: vase, plant, mushrooms -->
+        <path d="M392 266 L396 240 H416 L420 266Z" fill="#f6b5c0" /><path d="M406 240 Q396 214 384 208 M406 240 Q408 208 414 196 M406 240 Q420 218 432 214" fill="none" stroke="#5f8a52" stroke-width="3" />
+        <path d="M384 208 Q394 200 398 212 Q390 218 384 208Z M414 196 Q424 192 424 204 Q414 206 414 196Z M432 214 Q442 212 440 224 Q432 224 432 214Z" fill="#a8c69a" stroke-width="2.600" />
+        <circle cx="406" cy="236" r="0" />
+        <path d="M486 266 Q486 250 500 250 Q514 250 514 266Z" fill="#ec7a5c" /><rect x="496" y="262" width="8" height="6" fill="#f2d3a8" stroke-width="2.600" /><circle cx="494" cy="258" r="2" fill="#fffdf8" stroke="none" /><circle cx="506" cy="256" r="2" fill="#fffdf8" stroke="none" />
+        <path d="M522 266 Q522 256 531 256 Q540 256 540 266Z" fill="#f2d3a8" />
+      </g>
+
+      <!-- GALLERY WALL → portfolio -->
+      <a class="hs" href="/portfolio/" data-hotspot="gallery" aria-label="Gallery wall of framed art: the full portfolio">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="20" y="30" width="330" height="280" fill="transparent" stroke="none" />
+          <rect x="40" y="52" width="118" height="78" fill="#fffaf0" /><rect x="50" y="62" width="98" height="58" fill="#bfe0ef" stroke-width="2.600" /><path d="M58 112 L88 82 L104 98 L118 88 L140 112Z" fill="#a8c69a" stroke-width="2.600" /><circle cx="128" cy="76" r="8" fill="#f7d774" stroke-width="2.200" />
+          <ellipse cx="226" cy="90" rx="38" ry="48" fill="#f7d774" /><ellipse cx="226" cy="90" rx="29" ry="39" fill="#fffaf0" stroke-width="2.600" /><path d="M226 90 Q206 70 200 88 Q204 108 226 90Z M226 90 Q246 70 252 88 Q248 108 226 90Z" fill="#f6b5c0" stroke-width="2.400" /><path d="M226 78 V104" fill="none" stroke-width="2.600" />
+          <rect x="290" y="60" width="52" height="68" fill="#a8c69a" /><rect x="298" y="68" width="36" height="52" fill="#fffaf0" stroke-width="2.600" /><path d="M316 112 C300 100 302 86 310 86 C314 86 316 90 316 91 C316 90 318 86 322 86 C330 86 332 100 316 112Z" fill="#ec7a5c" stroke-width="2.400" />
+          <rect x="50" y="152" width="84" height="76" fill="#c7b8e6" /><rect x="58" y="160" width="68" height="60" fill="#fffaf0" stroke-width="2.600" /><path d="M92 164 L112 190 L92 216 L72 190Z" fill="#f6b5c0" stroke-width="2.400" /><path d="M92 176 L102 190 L92 204 L82 190Z" fill="#fffaf0" stroke-width="2" />
+          <circle cx="192" cy="186" r="30" fill="#f6b5c0" /><circle cx="192" cy="186" r="22" fill="#fffaf0" stroke-width="2.600" /><path d="M184 192 Q192 176 200 192 M188 184 V178 M196 184 V178" fill="none" stroke-width="2.600" />
+          <rect x="246" y="160" width="86" height="68" fill="#bfe0ef" /><rect x="254" y="168" width="70" height="52" fill="#fffaf0" stroke-width="2.600" /><path d="M289 214 V190" fill="none" stroke="#5f8a52" stroke-width="3" /><path d="M278 182 Q278 170 283 169 L289 176 L295 169 Q300 170 300 182 Q300 192 289 192 Q278 192 278 182Z" fill="#ec7a5c" stroke-width="2.600" />
+        </g>
+        <g class="hs-label" transform="translate(190 22)"><rect x="-62" y="-22" width="124" height="34" rx="17" /><text text-anchor="middle" y="2">The Gallery</text></g>
+      </a>
+
+      <!-- DOOR → cottage -->
+      <a class="hs" href="/" data-hotspot="exit" aria-label="Door back outside to the cottage">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="20" y="306" width="130" height="224" fill="transparent" stroke="none" />
+          <path d="M34 522 V366 A50 50 0 0 1 134 366 V522Z" fill="#c98f5a" />
+          <path d="M60 508 V392 M84 512 V384 M108 508 V392" fill="none" stroke="#a46d3f" stroke-width="2.600" opacity=".7" />
+          <circle cx="84" cy="402" r="17" fill="#bfe0ef" /><path d="M84 385 V419 M67 402 H101" fill="none" stroke-width="3" />
+          <circle cx="116" cy="462" r="5.500" fill="#f7d774" stroke-width="2.600" />
+          <path d="M60 318 V334" fill="none" stroke-width="2.600" /><rect x="40" y="334" width="40" height="20" rx="5" fill="#fff6e6" stroke-width="3" /><text x="60" y="349" text-anchor="middle" class="t" style="font-size:12px">OUT ☼</text>
+          <path d="M30 534 H138 V548 H30Z" fill="#ec7a5c" stroke-width="3.200" />
+        </g>
+        <g class="hs-label" transform="translate(84 296)"><rect x="-68" y="-22" width="136" height="34" rx="17" /><text text-anchor="middle" y="2">Back outside</text></g>
+      </a>
+
+      <!-- PINBOARD → mixed media -->
+      <a class="hs" href="/portfolio/#mixed" data-hotspot="pinboard" aria-label="Pinboard with collage and notes: Mixed Media">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="590" y="58" width="210" height="216" fill="transparent" stroke="none" />
+          <rect x="598" y="66" width="192" height="200" rx="8" fill="#c98f5a" /><rect x="610" y="78" width="168" height="176" rx="3" fill="#e7bf8c" stroke-width="3" />
+          <rect x="620" y="88" width="56" height="54" fill="#f6b5c0" transform="rotate(-5 648 115)" stroke-width="3" /><path d="M630 108 H664 M630 120 H658" fill="none" stroke-width="2.200" transform="rotate(-5 648 115)" />
+          <rect x="698" y="86" width="64" height="48" fill="#f7d774" transform="rotate(4 730 110)" stroke-width="3" /><path d="M712 112 C706 106 706 99 711 99 C714 99 715 102 715 103 C716 102 717 99 720 99 C725 99 726 106 720 112Z" transform="rotate(4 730 110) translate(8 4)" fill="#ec7a5c" stroke-width="2" />
+          <rect x="626" y="158" width="60" height="72" fill="#fffdf8" transform="rotate(3 656 194)" stroke-width="3" /><rect x="632" y="164" width="48" height="46" fill="#bfe0ef" transform="rotate(3 656 194)" stroke-width="2.200" /><circle cx="650" cy="180" r="7" fill="#f7d774" stroke="none" transform="rotate(3 656 194)" />
+          <rect x="702" y="154" width="52" height="46" fill="#a8c69a" transform="rotate(-4 728 177)" stroke-width="3" /><path d="M712 186 q8 -14 16 0 t16 0" fill="none" stroke-width="2.600" transform="rotate(-4 728 177)" />
+          <rect x="696" y="206" width="62" height="34" fill="#c7b8e6" transform="rotate(5 727 223)" stroke-width="3" />
+          <path d="M642 88 q-2 -10 6 -14 M732 88 q4 -10 14 -8" fill="none" stroke-width="0" />
+          <g stroke-width="2.200"><circle cx="648" cy="94" r="4.500" fill="#e8546e" /><circle cx="730" cy="92" r="4.500" fill="#4a90d9" /><circle cx="656" cy="164" r="4.500" fill="#f7d774" /><circle cx="728" cy="160" r="4.500" fill="#e8546e" /><circle cx="727" cy="212" r="4.500" fill="#4a90d9" /></g>
+          <path d="M612 150 H690" stroke="#f6b5c0" stroke-width="9" opacity=".9" /><path d="M690 244 H766" stroke="#bfe0ef" stroke-width="9" opacity=".9" />
+        </g>
+        <g class="hs-label" transform="translate(694 50)"><rect x="-64" y="-22" width="128" height="34" rx="17" /><text text-anchor="middle" y="2">Mixed Media</text></g>
+      </a>
+
+      <!-- CLAY SHELF → clay -->
+      <a class="hs" href="/portfolio/#clay" data-hotspot="shelf" aria-label="Shelf of clay pots: Clay and Pottery">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="812" y="90" width="176" height="236" fill="transparent" stroke="none" />
+          <rect x="816" y="196" width="168" height="14" rx="3" fill="#c98f5a" /><rect x="816" y="318" width="168" height="14" rx="3" fill="#c98f5a" />
+          <path d="M830 210 V222 M970 210 V222 M830 332 V344 M970 332 V344" fill="none" stroke-width="5" />
+          <path d="M836 196 Q830 160 848 150 H872 Q890 160 884 196Z" fill="#ec7a5c" /><path d="M840 170 Q860 180 880 170" fill="none" stroke="#fffdf8" stroke-width="3" />
+          <path d="M900 196 Q890 150 912 130 H922 Q944 150 934 196Z" fill="#c7b8e6" /><path d="M906 150 H930" fill="none" stroke-width="3" />
+          <path d="M948 196 Q946 172 954 166 H972 Q982 172 980 196Z" fill="#f7d774" />
+          <path d="M836 318 Q832 288 846 280 H874 Q890 288 886 318Z" fill="#bfe0ef" /><path d="M860 280 Q850 258 838 256 M860 280 Q864 252 874 246 M860 280 Q880 266 890 270" fill="none" stroke="#5f8a52" stroke-width="3" /><path d="M838 256 Q846 248 852 258 Q846 262 838 256Z M874 246 Q884 244 884 254 Q874 256 874 246Z" fill="#a8c69a" stroke-width="2.200" />
+          <path d="M904 318 Q896 296 906 290 H940 Q950 296 942 318Z" fill="#f6b5c0" /><ellipse cx="923" cy="290" rx="18" ry="5" fill="#d9657f" stroke-width="2.600" />
+          <rect x="956" y="296" width="24" height="22" rx="4" fill="#fffaf0" /><path d="M960 304 H976" fill="none" stroke-width="2.600" />
+        </g>
+        <g class="hs-label" transform="translate(900 118)"><rect x="-66" y="-22" width="132" height="34" rx="17" /><text text-anchor="middle" y="2">Clay &amp; Pottery</text></g>
+      </a>
+
+      <!-- RUG + cat -->
+      <g filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="520" cy="620" rx="290" ry="62" fill="#a8c69a" /><ellipse cx="520" cy="620" rx="262" ry="48" fill="#fff6e6" stroke-width="3" />
+        <g stroke-width="2.600"><path d="M330 620 q10 -22 24 -2 q-8 14 -24 2Z" fill="#f6b5c0" /><circle cx="400" cy="636" r="8" fill="#f7d774" /><path d="M640 612 q10 -22 24 -2 q-8 14 -24 2Z" fill="#f6b5c0" /><circle cx="600" cy="638" r="8" fill="#ec7a5c" /><circle cx="700" cy="632" r="7" fill="#f7d774" /><path d="M450 640 q18 8 36 0" fill="none" stroke="#a8c69a" /></g>
+      </g>
+      <g class="cat-g rug-cat" data-cat role="button" tabindex="0" aria-label="Curio the cat sitting on the rug. Pet her!">
+        <g transform="translate(446 540)"><g class="cat-normal"><CatBase face="smile" size={128} /></g><g class="cat-cool"><Sunglasses size={128} /></g></g>
+        <g class="cat-bubble" data-cat-bubble-wrap transform="translate(556 548)"><rect x="-4" y="-26" width="84" height="32" rx="16" /><text data-cat-bubble x="38" y="-4" text-anchor="middle"></text></g>
+        <g data-hearts transform="translate(510 552)"></g>
+      </g>
+
+      <!-- ARMCHAIR + YARN BASKET → crochet -->
+      <a class="hs" href="/portfolio/#crochet" data-hotspot="armchair" aria-label="Armchair with a yarn basket: Crochet">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="150" y="320" width="370" height="226" fill="transparent" stroke="none" />
+          <path d="M196 530 V548 M394 530 V548" fill="none" stroke="#c98f5a" stroke-width="12" />
+          <path d="M196 338 Q196 316 232 316 H358 Q394 316 394 338 V470 H196Z" fill="#f09bb0" />
+          <g clip-path="inset(0)"><path d="M222 316 H290 V350 H222Z M290 350 H358 V384 H290Z" fill="#f7d774" stroke-width="3" /><path d="M222 350 H290 V384 H222Z M290 316 H358 V350 H358Z" fill="#fffaf0" stroke-width="3" /><path d="M256 322 L268 333 L256 344 L244 333Z M324 356 L336 367 L324 378 L312 367Z" fill="#ec7a5c" stroke-width="2.200" /></g>
+          <rect x="204" y="430" width="182" height="70" rx="16" fill="#f7b3c3" />
+          <path d="M172 410 Q164 386 192 388 Q212 392 212 420 V500 H176 Q168 500 172 480Z" fill="#f09bb0" /><path d="M418 410 Q426 386 398 388 Q378 392 378 420 V500 H414 Q422 500 418 480Z" fill="#f09bb0" />
+          <path d="M214 450 H372" fill="none" stroke-width="2.600" opacity=".4" /><circle cx="290" cy="446" r="4" fill="#fffaf0" stroke-width="2.200" />
+          <!-- basket -->
+          <circle cx="448" cy="484" r="16" fill="#c7b8e6" /><path d="M434 480 q14 8 28 -2 M436 492 q14 4 26 -4" fill="none" stroke-width="2.200" /><circle cx="474" cy="480" r="14" fill="#f7d774" /><path d="M462 478 q12 8 24 -2" fill="none" stroke-width="2.200" />
+          <path d="M424 492 H500 L492 546 H432Z" fill="#d9a56e" /><path d="M428 508 H496 M431 526 H493 M448 492 L446 546 M464 492 V546 M480 492 L482 546" fill="none" stroke="#a46d3f" stroke-width="2.200" />
+          <path d="M458 484 L476 428 M470 484 L492 434" fill="none" stroke="#f2d3a8" stroke-width="5" /><circle cx="476" cy="426" r="5" fill="#ec7a5c" stroke-width="2.600" /><circle cx="493" cy="432" r="5" fill="#ec7a5c" stroke-width="2.600" />
+          <circle cx="410" cy="556" r="12" fill="#f6b5c0" class="knit" /><path d="M398 558 q-26 18 -58 8 q-30 -8 -52 4" fill="none" stroke="#f08aa0" stroke-width="3" />
+        </g>
+        <g class="hs-label" transform="translate(290 296)"><rect x="-60" y="-22" width="120" height="34" rx="17" /><text text-anchor="middle" y="2">Crochet</text></g>
+      </a>
+
+      <!-- DESK → paintings -->
+      <a class="hs" href="/portfolio/#painting" data-hotspot="desk" aria-label="Desk with watercolor palette, brushes, ink jar and lamp: Paintings">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="580" y="290" width="360" height="270" fill="transparent" stroke="none" />
+          <path d="M604 410 V548 M916 410 V548" fill="none" stroke="#c98f5a" stroke-width="14" />
+          <rect x="590" y="386" width="340" height="24" rx="5" fill="#d9a56e" /><rect x="610" y="410" width="300" height="52" fill="#c98f5a" /><path d="M760 410 V462" fill="none" /><circle cx="712" cy="436" r="5" fill="#f7d774" stroke-width="2.600" /><circle cx="808" cy="436" r="5" fill="#f7d774" stroke-width="2.600" />
+          <rect x="620" y="354" width="78" height="34" rx="3" fill="#fffdf8" transform="rotate(-3 659 371)" /><path d="M640 380 V364 M640 364 q-4 -6 2 -8 q4 6 -2 8z" transform="rotate(-3 659 371)" fill="#ec7a5c" stroke-width="2.200" />
+          <path d="M712 386 Q706 360 730 352 Q760 346 782 356 Q792 370 778 380 Q760 372 744 386Z" fill="#fff6e6" /><ellipse cx="722" cy="370" rx="4.500" ry="3.500" fill="#ec7a5c" stroke="none" /><ellipse cx="736" cy="360" rx="4.500" ry="3.500" fill="#f7d774" stroke="none" /><ellipse cx="752" cy="358" rx="4.500" ry="3.500" fill="#4a90d9" stroke="none" /><ellipse cx="768" cy="364" rx="4.500" ry="3.500" fill="#a8c69a" stroke="none" /><ellipse cx="759" cy="374" rx="4.500" ry="3.500" fill="#c7b8e6" stroke="none" />
+          <path d="M792 386 L796 352 H826 L830 386Z" fill="#fffaf0" /><path d="M802 352 L798 324 M812 352 L814 318 M822 352 L830 324" fill="none" stroke-width="3.200" /><circle cx="798" cy="322" r="3.400" fill="#ec7a5c" stroke-width="2" /><circle cx="814" cy="316" r="3.400" fill="#4a90d9" stroke-width="2" /><circle cx="830" cy="322" r="3.400" fill="#f7d774" stroke-width="2" />
+          <path d="M842 386 V364 Q842 356 850 354 V348 H862 V354 Q870 356 870 364 V386Z" fill="#3f4b8c" /><rect x="848" y="340" width="16" height="10" rx="2" fill="#3b2a2a" /><path d="M848 366 H864" stroke="#fff" stroke-width="2" opacity=".5" fill="none" />
+          <path d="M890 386 H920 V380 H890Z" fill="#3b2a2a" /><path d="M905 380 L880 330 L918 296" fill="none" stroke-width="7" /><path d="M905 380 L880 330 L918 296" fill="none" stroke="#f7d774" stroke-width="3" /><path d="M896 292 L944 282 L934 322 L912 322Z" fill="#f7d774" />
+        </g>
+        <g class="hs-label" transform="translate(760 290)"><rect x="-56" y="-22" width="112" height="34" rx="17" /><text text-anchor="middle" y="2">Paintings</text></g>
+      </a>
+      <ellipse class="room-light" cx="918" cy="340" rx="170" ry="130" pointer-events="none" />
+
+      <!-- DIARY → journal -->
+      <a class="hs" href="/journal/" data-hotspot="diary" aria-label="Open diary on the floor: the Journal">
+        <g class="hs-art" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="760" y="590" width="170" height="100" fill="transparent" stroke="none" />
+          <path d="M780 646 L840 626 L900 646 L890 686 L840 674 L790 686Z" fill="#fffdf8" /><path d="M840 626 V674" fill="none" /><path d="M796 650 L832 640 M796 662 L830 652 M850 640 L884 650 M850 652 L882 662" fill="none" stroke="#9c8a8a" stroke-width="2.600" />
+          <path d="M880 612 L902 640" fill="none" stroke="#f7d774" stroke-width="7" /><path d="M880 612 L902 640" fill="none" stroke-width="2.200" opacity=".7" />
+        </g>
+        <g class="hs-label" transform="translate(842 596)"><rect x="-52" y="-22" width="104" height="34" rx="17" /><text text-anchor="middle" y="2">Journal</text></g>
+      </a>
+
+      <!-- night dimming -->
+      <rect class="dim" width="1000" height="700" fill="#2d1f66" pointer-events="none" />
+    </svg>
+  </div>
+</div>

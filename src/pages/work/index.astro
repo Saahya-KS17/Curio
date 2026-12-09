@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArtCard from '../../components/ArtCard.astro';
+import { getArt } from '../../lib/art';
+import { getPage } from '../../lib/pages';
+const { d } = await getPage('work');
+const { mediums, art } = await getArt();
+---
+<Base title={d.seoTitle} description={d.seoDescription}>
+  <div class="wrap work-top">
+    <div>
+      <h1>{d.title}</h1>
+      <p class="work-intro">{d.intro}</p>
+    </div>
+    <a class="btn" href="/contact/">{d.messageButton}</a>
+  </div>
+  <section class="wrap section" style="padding-top:.5rem" data-filter-group>
+    <ul class="tabs" role="list">
+      <li><button class="tab" type="button" data-filter="all" aria-pressed="true">{d.allFilter}</button></li>
+      {mediums.map((m) => <li><button class="tab" type="button" data-filter={m.id} aria-pressed="false">{m.name}</button></li>)}
+    </ul>
+    <div class="search-row"><label class="sr-only" for="pf-search">{d.searchLabel}</label><input id="pf-search" type="search" placeholder={d.searchPlaceholder} data-filter-search /></div>
+    <div class="grid work-grid">
+      {art.map((x, i) => <ArtCard art={x.a} medium={x.m} i={i} />)}
+    </div>
+    <p class="empty-note" data-empty hidden>{d.emptyNote} <a href="/contact/">{d.emptyLink}</a></p>
+    <div class="work-bottom"><a class="btn" href="/contact/">{d.messageButton}</a></div>
+  </section>
+</Base>

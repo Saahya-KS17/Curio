@@ -1,0 +1,48 @@
+---
+import Cat from '../../assets/doodles/cat/Cat.astro';
+---
+<div class="scrim" id="scrim" hidden></div>
+<aside class="order-slip" id="order-slip" role="dialog" aria-modal="true" aria-labelledby="slip-title" hidden tabindex="-1">
+  <div class="slip-paper">
+    <div class="slip-head">
+      <h2 id="slip-title">Order Slip</h2>
+      <button class="icon-btn" id="slip-close" type="button" aria-label="Close order slip">✕</button>
+    </div>
+    <p class="slip-date" id="slip-date"></p>
+    <div id="slip-empty" class="slip-empty">
+      <Cat pose="box" size={120} />
+      <p>Your slip is empty!</p>
+      <p><a href="/work/">Browse the work</a>.</p>
+    </div>
+    <div id="slip-body" hidden>
+      <div class="slip-cat"><Cat pose="box" size={88} /></div>
+      <ul class="slip-items" id="slip-items"></ul>
+      <p class="slip-total"><span>Total</span><strong id="slip-total">₹0</strong></p>
+      <p class="slip-note">No online payment — after you send this, I reply with a quote and my UPI QR code ♡</p>
+      <form id="slip-form" class="slip-form" novalidate data-curio-slip>
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+        <label>Phone / WhatsApp<input name="phone" type="tel" maxlength="30" autocomplete="tel" /></label>
+        <label>Address for shipping (city &amp; pincode is enough for now)<textarea name="address" rows="2" maxlength="300"></textarea></label>
+        <label>Note (optional)<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <fieldset class="send-opts" data-sendopts>
+          <legend>Send my order via…</legend>
+          <button class="btn" type="submit" data-channel="email">✉ Email</button>
+          <button class="btn alt" type="submit" data-channel="whatsapp">WhatsApp</button>
+          <button class="btn alt" type="submit" data-channel="instagram">Instagram DM</button>
+        </fieldset>
+        <button class="btn" type="submit" data-channel="web3" hidden>Send my order</button>
+        <p class="privacy">🔒 Your details go straight to my inbox / WhatsApp and are only used for your order.</p>
+      </form>
+      <button class="link-btn" id="slip-clear" type="button">Clear slip</button>
+    </div>
+    <div id="slip-thanks" class="slip-thanks" hidden>
+      <Cat pose="heart" size={120} />
+      <h3>Thank you!</h3>
+      <p id="slip-thanks-text"></p>
+      <button class="btn" type="button" id="slip-done">Done</button>
+    </div>
+  </div>
+</aside>
+

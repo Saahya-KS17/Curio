@@ -1,0 +1,10 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" size={size} class={cls} label="Curio the cat writing in a diary">
+  <g filter="url(#crayon)"><path d="M178 424 L300 438 L424 424 L440 504 L300 516 L162 504Z" fill="#fffdf8" stroke="#3b2a2a" stroke-width="8" stroke-linejoin="round" /><path d="M300 438 V516" fill="none" stroke="#3b2a2a" stroke-width="5" /><path d="M196 452 L282 462 M196 476 L282 486 M320 462 L408 452 M320 486 L408 476" fill="none" stroke="#9c8a8a" stroke-width="5" stroke-linecap="round" /></g>
+  <g filter="url(#crayon)" transform="rotate(30 372 420)"><rect x="364" y="330" width="22" height="104" rx="4" fill="#f7d774" stroke="#3b2a2a" stroke-width="6" /><path d="M364 434 L375 466 L386 434Z" fill="#f2d3a8" stroke="#3b2a2a" stroke-width="5" stroke-linejoin="round" /><rect x="364" y="318" width="22" height="18" rx="4" fill="#f6b5c0" stroke="#3b2a2a" stroke-width="5" /></g>
+  <Arm x={386} y={428} r={22} /><Arm x={216} y={430} r={22} />
+  <path d="M490 220 C474 208 478 194 488 198 C492 199 492 204 492 206 C494 202 500 199 504 202 C512 208 506 218 490 220Z" fill="#f08aa0" stroke="#3b2a2a" stroke-width="4" filter="url(#crayon)" />
+</CatBase>

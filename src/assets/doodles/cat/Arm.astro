@@ -1,0 +1,5 @@
+---
+// A paw: round, 9px outline, cream fill, grain. Use <Arm x y r /> to place one anywhere on the cat.
+const { x = 0, y = 0, r = 20, rot = 0 } = Astro.props;
+---
+<g transform={`translate(${x} ${y}) rotate(${rot})`} filter="url(#crayon)"><ellipse rx={r} ry={r * 0.85} fill="#fffdf8" filter="url(#grain)" /><ellipse rx={r} ry={r * 0.85} fill="none" stroke="#3b2a2a" stroke-width="8" /></g>

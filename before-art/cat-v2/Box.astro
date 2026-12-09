@@ -1,0 +1,14 @@
+---
+import CatBase from './CatBase.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" tail={false} size={size} class={cls} label="Curio the cat peeking out of a cardboard box">
+  <path d="M30 134 L22 112 L46 122Z" fill="#d9a56e" stroke-width="3.600" />
+  <path d="M170 134 L180 112 L154 122Z" fill="#c68b52" stroke-width="3.600" />
+  <path d="M32 132 H168 V184 Q168 190 160 190 H40 Q32 190 32 184Z" fill="#d9a56e" />
+  <path d="M168 132 L178 124 V178 L168 190Z" fill="#c68b52" stroke-width="3.200" />
+  <circle cx="100" cy="162" r="14" fill="none" stroke="#a46d3f" stroke-width="3" />
+  <path d="M90 152 L92 144 L98 150 M110 152 L108 144 L102 150" fill="none" stroke="#a46d3f" stroke-width="3" />
+  <ellipse cx="62" cy="132" rx="11" ry="7" fill="#fffdf8" /><ellipse cx="138" cy="132" rx="11" ry="7" fill="#fffdf8" />
+  <g fill="none" stroke-width="3.600"><path d="M168 34 L176 24 M180 48 L192 44 M156 24 L158 12" /></g>
+</CatBase>

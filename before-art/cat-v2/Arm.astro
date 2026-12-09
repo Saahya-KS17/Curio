@@ -1,0 +1,6 @@
+---
+// A chunky outlined "noodle" arm: dark outline stroke with a white stroke on top.
+const { d, w = 15 } = Astro.props;
+---
+<path d={d} fill="none" stroke="#3b2a2a" stroke-width={w} stroke-linecap="round" />
+<path d={d} fill="none" stroke="#fffdf8" stroke-width={w - 8} stroke-linecap="round" />

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Curio cat sample</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{margin:0;background:#faf3e7;font-family:"Comic Sans MS","Segoe Print",cursive;color:#5a1f3c;display:flex;flex-direction:column;align-items:center}
+  h1{font-weight:400;margin:24px 0 0;font-size:28px}
+  p{margin:4px 0 0;font-size:15px;opacity:.8}
+  svg{width:min(560px,92vw);height:auto}
+  .wave{transform-origin:436px 378px;animation:wave 1.6s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+  .blink{transform-origin:300px 300px;animation:blink 4s infinite}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+</style></head><body>
+<h1>Curio the cat ✦ sample</h1>
+<p>coral ear splash · forehead star · lavender beret · blue-dipped tail</p>
+<svg viewBox="0 0 600 560" role="img" aria-label="Curio the cat, a round fuzzy white cat waving">
+<defs>
+  <filter id="crayon" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="560">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="t1"/>
+    <feDisplacementMap in="SourceGraphic" in2="t1" scale="6" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="t2"/>
+    <feDisplacementMap in="d1" in2="t2" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="2" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.3  0.9 0 0 0 -0.32" result="g"/>
+    <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+
+<g fill="#f7d774" filter="url(#crayon)">
+  <path d="M120 210 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6z"/>
+  <path d="M500 150 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z"/>
+  <path d="M95 400 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z"/>
+</g>
+
+<g filter="url(#crayon)">
+  <path d="M432 455 C485 452 510 415 492 388 C482 372 462 378 466 394" fill="none" stroke="#3b2a2a" stroke-width="34" stroke-linecap="round"/>
+  <path d="M432 455 C485 452 510 415 492 388 C482 372 462 378 466 394" fill="none" stroke="#fffdf8" stroke-width="20" stroke-linecap="round"/>
+  <path d="M488 384 C480 374 466 378 466 394" fill="none" stroke="#8cc4e6" stroke-width="20" stroke-linecap="round"/>
+</g>
+
+<g filter="url(#crayon)">
+  <path id="body" d="M168 318 C160 270 168 232 182 206 C186 190 190 172 199 170 C210 170 232 196 245 208 C280 196 320 196 355 208 C368 195 392 172 402 174 C410 178 414 205 418 222 C434 250 440 290 432 322 C446 360 452 410 440 450 C432 478 400 486 372 484 C330 490 270 490 228 486 C190 484 160 476 156 446 C150 410 156 360 168 318 Z" fill="#fffdf8" filter="url(#grain)"/>
+  <path d="M186 214 C180 192 196 170 210 180 C226 176 244 194 240 214 C236 232 206 238 186 214 Z" fill="#ec7a5c" opacity=".92"/>
+  <circle cx="176" cy="240" r="5" fill="#ec7a5c"/><circle cx="252" cy="228" r="3.5" fill="#ec7a5c"/>
+  <path d="M168 318 C160 270 168 232 182 206 C186 190 190 172 199 170 C210 170 232 196 245 208 C280 196 320 196 355 208 C368 195 392 172 402 174 C410 178 414 205 418 222 C434 250 440 290 432 322 C446 360 452 410 440 450 C432 478 400 486 372 484 C330 490 270 490 228 486 C190 484 160 476 156 446 C150 410 156 360 168 318 Z" fill="none" stroke="#3b2a2a" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M236 486 q12 -16 26 0 M334 486 q12 -16 26 0" fill="none" stroke="#3b2a2a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M258 450 q11 13 22 0 M322 450 q11 13 22 0" fill="none" stroke="#3b2a2a" stroke-width="6" stroke-linecap="round"/>
+</g>
+
+<g class="wave">
+  <g filter="url(#crayon)">
+    <path d="M428 372 C446 352 458 330 462 306 C466 284 496 282 498 304 C500 330 474 360 440 384 Z" fill="#fffdf8" filter="url(#grain)"/>
+    <path d="M428 372 C446 352 458 330 462 306 C466 284 496 282 498 304 C500 330 474 360 440 384" fill="none" stroke="#3b2a2a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#3b2a2a" stroke-width="5" stroke-linecap="round" filter="url(#crayon)">
+    <path d="M512 290 l12 -10"/><path d="M518 312 l16 -2"/><path d="M500 276 l4 -14"/>
+  </g>
+</g>
+<g filter="url(#crayon)">
+  <ellipse cx="338" cy="196" rx="64" ry="25" transform="rotate(-9 338 196)" fill="#c7b8e6"/>
+  <ellipse cx="338" cy="196" rx="64" ry="25" transform="rotate(-9 338 196)" fill="none" stroke="#3b2a2a" stroke-width="8"/>
+  <path d="M340 172 q2 -14 12 -16" fill="none" stroke="#3b2a2a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M296 200 q30 8 72 -6" fill="none" stroke="#a796d4" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<path d="M300 236 l5 -13 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5z" fill="#f7c948" stroke="#3b2a2a" stroke-width="3.5" stroke-linejoin="round" filter="url(#crayon)"/>
+
+<g fill="#f6a5b5" opacity=".85" filter="url(#soft)">
+  <ellipse cx="236" cy="326" rx="20" ry="12"/><ellipse cx="368" cy="326" rx="20" ry="12"/>
+</g>
+
+<g filter="url(#crayon)">
+  <g class="blink" fill="#3b2a2a"><ellipse cx="264" cy="302" rx="9" ry="10"/><ellipse cx="340" cy="302" rx="9" ry="10"/></g>
+  <path d="M286 318 q8 12 16 0 q8 12 16 0" fill="none" stroke="#3b2a2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#3b2a2a" stroke-width="6" stroke-linecap="round">
+    <path d="M182 298 L148 290"/><path d="M184 318 L150 322"/>
+    <path d="M420 298 L454 290"/><path d="M418 318 L452 322"/>
+  </g>
+</g>
+
+<ellipse cx="300" cy="510" rx="150" ry="12" fill="#e8d9c2" filter="url(#crayon)"/>
+</svg>
+</body></html>

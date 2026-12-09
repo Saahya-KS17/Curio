@@ -1,0 +1,10 @@
+---
+// The Workshops page exists only while "Show Workshops on my website" is ON in Site settings.
+// With it off, getStaticPaths returns nothing, so no page is built and none of the workshop code is used.
+import { features } from '../../config/features';
+export function getStaticPaths() {
+  return features.workshops ? [{ params: { slug: undefined } }] : [];
+}
+const Page = (await import('../../features/workshops/WorkshopsPage.astro')).default;
+---
+<Page />

@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import Cat from '../assets/doodles/cat/Cat.astro';
+import Heart from '../assets/doodles/cat/Heart.astro';
+import Base from '../layouts/Base.astro';
+import MediumIcon from '../assets/doodles/MediumIcon.astro';
+import { site, inr } from '../lib/site';
+const c = site.contact;
+const collabs = (await getCollection('collaborations')).sort((a, b) => b.data.year - a.data.year);
+const offers = [
+  { t: 'Café walls & murals', d: 'Cozy painted walls and corners that make people want to stay.', m: 'painting' },
+  { t: 'Menu boards & signage art', d: 'Hand-lettered, hand-drawn boards with your café’s personality.', m: 'mixed' },
+  { t: 'Custom merch & illustrations', d: 'Stickers, prints, coasters and little characters for your brand.', m: 'portfolio' },
+  { t: 'Crochet & clay for décor or gifting', d: 'Handmade pieces for shelves, counters and gift hampers.', m: 'crochet' },
+  { t: 'Creative workshops', d: 'Painting, crochet and clay sessions for cafés, teams and events.', m: 'clay' },
+  { t: 'Personal commissions', d: 'Something just for you or someone you love.', m: 'painting' },
+];
+const steps = [
+  { t: 'Tell me your idea', d: 'Fill in the form below: what you dream of, the space or occasion, roughly when.', m: 'mixed', c: 'var(--pink)' },
+  { t: 'I send a quote & sketch', d: 'I reply with a price, timeline and a quick sketch to check we match.', m: 'painting', c: 'var(--yellow)' },
+  { t: 'Pay via UPI QR', d: 'I share my UPI QR code. Scan, pay, and send me the screenshot.', m: 'portfolio', c: 'var(--sage)' },
+  { t: 'I make it & deliver it', d: 'I make it with love, then ship it, or come paint it on site.', m: 'crochet', c: 'var(--lavender)' },
+];
+---
+<Base title="Work With Me" description="Curio makes cozy paintings, crochet and clay for cafés, brands and people. Commissions, collaborations and workshops — let's make something together." ogImage="/og-image.svg">
+  <section class="page-head wrap">
+    <Cat pose="laptop" size={120} />
+    <p class="eyebrow">let's make something together</p>
+    <h1>Work With Me</h1><span class="squiggle"></span>
+    <p class="lede">I'm Curio — a multi-medium artist making paintings, crochet and clay that make spaces feel cozy and a little magical. Let's make something together.</p>
+    <p class="hero-cta"><a class="btn" href="#inquiry">Start a conversation ↓</a> <a class="btn alt" href="/work/print/">Download my portfolio (PDF)</a></p>
+  </section>
+
+  <section class="wrap section">
+    <div class="center"><h2>What I can make for you</h2><span class="squiggle"></span></div>
+    <ul class="offer-grid">
+      {offers.map((o, i) => (
+        <li class="offer reveal" style={`--r:${i % 2 ? 1 : -1}deg`}><span class="orb"><MediumIcon medium={o.m} size={44} /></span><h3>{o.t}</h3><p>{o.d}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  {collabs.length > 0 && (
+    <section class="wrap section" id="collaborations">
+      <div class="center"><h2>Collaborations</h2><span class="squiggle"></span></div>
+      <div class="grid-plain">
+        {collabs.map((cl) => (
+          <article class="offer">
+            {cl.data.image && <img src={cl.data.image} alt={cl.data.title} loading="lazy" style="width:100%;border-radius:12px" />}
+            <h3>{cl.data.title}</h3>
+            <p class="muted">{[cl.data.client, cl.data.city, cl.data.year].filter(Boolean).join(' · ')}</p>
+            <p>{cl.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="center"><h2>How it works</h2><span class="squiggle"></span></div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step reveal" style={`--r:${i % 2 ? 1.2 : -1.2}deg`}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="orb" style={`--c:${s.c}`}><MediumIcon medium={s.m} size={52} /></div>
+          <h3>{s.t}</h3><p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section band-yellow torn-top torn-bottom">
+    <div class="wrap">
+      <div class="center"><h2>Starting prices &amp; turnaround</h2><span class="squiggle"></span></div>
+      <div class="prices" style="margin-top:1.5rem">
+        {site.mediums.map((m, i) => (
+          <div class="price-card reveal" style={`--r:${i % 2 ? 1.5 : -1.5}deg`}>
+            <MediumIcon medium={m.id} size={56} />
+            <h3 style="margin:0">{m.name}</h3>
+            <div class="from">from {inr(m.from)}</div>
+            <small>{m.turnaround}</small><small>{m.note}</small>
+          </div>
+        ))}
+      </div>
+      <p class="center muted" style="margin-top:1.2rem">Final price depends on size and detail — I always send a quote first. Murals and brand projects are quoted per project.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="inquiry" data-form-box>
+    <div class="center"><h2>Tell me what you have in mind</h2><span class="squiggle"></span></div>
+    <div class="slip-card">
+      <form data-curio-form="inquiry" novalidate>
+        <fieldset class="kind-pick" data-kind-pick>
+          <legend>What are you looking for?</legend>
+          <label class="kind"><input type="radio" name="kind" value="commission" checked /><span>Commission</span></label>
+          <label class="kind"><input type="radio" name="kind" value="collaboration" /><span>Collaboration</span></label>
+          <label class="kind"><input type="radio" name="kind" value="workshop" /><span>Workshop</span></label>
+          <label class="kind"><input type="radio" name="kind" value="hello" /><span>Just saying hi</span></label>
+        </fieldset>
+        <div class="form-grid">
+          <label>Your name<input name="name" maxlength="100" required autocomplete="name" /></label>
+          <label>Email<input maxlength="120" name="email" type="email" required autocomplete="email" /></label>
+          <label data-for="collaboration workshop" hidden>Café / brand name<input name="business" maxlength="100" autocomplete="organization" /></label>
+          <label data-for="collaboration workshop" hidden>City<input name="city" maxlength="80" autocomplete="address-level2" /></label>
+          <label>Phone / WhatsApp<input maxlength="30" name="phone" type="tel" autocomplete="tel" /></label>
+          <label>Instagram handle<input name="instagram" maxlength="100" placeholder="@yourname" /></label>
+          <label data-for="commission collaboration">Medium
+            <select name="medium">
+              <option value="">Choose…</option>
+              {site.mediums.map((m) => <option value={m.id}>{m.name}</option>)}
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </label>
+          <label data-for="commission collaboration">Size or space <span class="hint">(roughly)</span><input name="size" maxlength="100" placeholder="e.g. A4, one 3 m wall" /></label>
+          <label data-for="workshop" hidden>People expected<input name="people" maxlength="20" inputmode="numeric" placeholder="e.g. 12" /></label>
+          <label data-for="commission collaboration workshop">Budget range (₹)
+            <select name="budget"><option value="">Choose…</option><option>Under ₹1,000</option><option>₹1,000 – ₹2,500</option><option>₹2,500 – ₹5,000</option><option>₹5,000 – ₹10,000</option><option>₹10,000 – ₹25,000</option><option>Above ₹25,000</option></select>
+          </label>
+          <label data-for="commission collaboration workshop">Date / deadline <span class="hint">(if any)</span><input name="deadline" type="date" /></label>
+          <label class="full">Tell me about it<textarea maxlength="2000" name="description" rows="5" required></textarea></label>
+          <label class="full" data-for="commission collaboration">Reference link <span class="hint">(Drive, Instagram, Pinterest…)</span><input name="reference" maxlength="200" /></label>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <fieldset class="send-opts" data-sendopts>
+          <legend>Send via…</legend>
+          <button class="btn" type="submit" data-channel="email">✉ Email</button>
+          <button class="btn alt" type="submit" data-channel="whatsapp">WhatsApp</button>
+          <button class="btn alt" type="submit" data-channel="instagram">Instagram DM</button>
+        </fieldset>
+        <button class="btn" type="submit" data-channel="web3" hidden>Send</button>
+        <p class="privacy">🔒 Your details go straight to my inbox / WhatsApp and are only used to reply to you.</p>
+      </form>
+      <div class="thanks" data-thanks hidden>
+        <Heart size={130} />
+        <h2>Thank you!</h2>
+        <p>{site.upiNote}</p>
+        <p class="muted">If your email app or WhatsApp didn't open, just message me directly.</p>
+      </div>
+    </div>
+    <div class="contact-links">
+      <a href={`mailto:${c.email}`}>✉ {c.email}</a>
+      <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer">Instagram @{c.instagram}</a>
+    </div>
+  </section>
+
+  <section class="wrap section faq" style="max-width:780px">
+    <div class="center"><h2>Questions, answered</h2><span class="squiggle"></span></div>
+    {site.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+</Base>

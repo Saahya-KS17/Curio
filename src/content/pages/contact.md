@@ -1,0 +1,15 @@
+---
+seoTitle: "Contact"
+seoDescription: "DM Curio on Instagram to ask about a piece, a commission or just to say hi."
+title: "Say hi!"
+intro: "I'd love to hear from you. Ask about a piece, tell me what you'd like made, or just say hello."
+igTitle: "Questions, commissions & hellos"
+igText: "The best way to reach me is a DM on Instagram. I reply as soon as I can."
+workshopsTitle: "Workshops"
+workshopsText: "Join my WhatsApp community to hear about new workshops first."
+workshopsMessage: "Hi Curio! I'd like to know about your workshops."
+emailTitle: "Brands, cafés & collaborations"
+emailText: "Want my art in your space, or a collaboration? Email me with a little about your idea."
+emailSubject: "Collaboration with Curio"
+basedIn: "Based in"
+---

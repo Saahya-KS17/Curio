@@ -1,0 +1,20 @@
+---
+import Star from '../assets/doodles/Star.astro';
+import { nav, site } from '../lib/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="/" aria-label={`${site.siteName}, ${site.tagline}, ${site.nav.home}`}>
+    <span class="logo-word">{site.siteName}<Star class="logo-star" size={20} color="var(--yellow)" /></span>
+    <span class="logo-tag"><i></i>{site.tagline}<i></i></span>
+  </a>
+  <nav id="main-nav" class="main-nav" aria-label="Main">
+    <ul>
+      {nav.map((n) => (
+        <li><a href={n.href} class:list={[{ active: isActive(n.href) }]} aria-current={isActive(n.href) ? 'page' : undefined}><span>{n.label}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

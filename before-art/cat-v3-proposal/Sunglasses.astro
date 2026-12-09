@@ -1,0 +1,11 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="shades" size={size} class={cls} label="Curio the cat in sunglasses, making a peace sign">
+  <Arm d="M54 134 Q40 148 48 160" />
+  <Arm d="M148 136 Q174 128 170 104" />
+  <ellipse cx="163" cy="86" rx="5" ry="13" fill="#fffdf8" transform="rotate(-18 163 86)" />
+  <ellipse cx="177" cy="86" rx="5" ry="13" fill="#fffdf8" transform="rotate(18 177 86)" />
+  <path d="M26 62 L29 70 L37 73 L29 76 L26 84 L23 76 L15 73 L23 70Z" fill="#f7d774" stroke-width="2.200" />
+</CatBase>

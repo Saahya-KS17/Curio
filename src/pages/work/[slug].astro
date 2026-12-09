@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArtImage from '../../components/ArtImage.astro';
+import ArtCard from '../../components/ArtCard.astro';
+import { photos } from '../../lib/site';
+import { igDm, hasEmail, mailLink } from '../../lib/contact';
+import { getArt } from '../../lib/art';
+import { getPage } from '../../lib/pages';
+import BuyBlock from '@shop/buy'; // empty unless features.shop is true (see astro.config.mjs)
+
+export async function getStaticPaths() {
+  const { art } = await getArt();
+  return art.map((x) => ({ params: { slug: x.a.id }, props: { x, all: art } }));
+}
+const { x, all } = Astro.props;
+const { a: art, m: medium } = x;
+const d = art.data;
+const { Content } = await render(art);
+const { d: w } = await getPage('work');
+const hasStory = !!art.body?.trim();
+const pics = photos(d.images);
+if (d.cover && !pics.length) pics.push({ src: d.cover, alt: d.title, caption: '' });
+const more = all.filter((y) => y.a.id !== art.id && y.m.id === medium.id).slice(0, 3);
+const url = new URL(`/work/${art.id}/`, Astro.site).href;
+const msg = `${w.askMessage} "${d.title}" (${url})`;
+const facts = [[w.factMedium || 'Medium', medium.name], d.materials && [w.factMaterials || 'Materials', d.materials], d.size && [w.factSize || 'Size', d.size], d.year && [w.factYear || 'Year', String(d.year)]].filter(Boolean) as string[][];
+---
+<Base title={d.title} description={`${d.title} — ${medium.name}`}>
+  <div class="wrap detail">
+    <div class="gallery">
+      <figure class="polaroid tape hero-shot">
+        {pics.length
+          ? <button type="button" class="pic zoomable" data-lb data-full={pics[0].src} data-cap={pics[0].caption} aria-label={`Open photo of ${d.title} full screen`}><img src={pics[0].src} alt={pics[0].alt} fetchpriority="high" /><span class="zoom-hint" aria-hidden="true">⤢ tap to enlarge</span></button>
+          : <div class="pic"><ArtImage art={art} medium={medium} eager /></div>}
+      </figure>
+    </div>
+    <div class="info">
+      <p class="eyebrow"><a href={`/work/?medium=${medium.id}`}>← {medium.name}</a></p>
+      <h1>{d.title}</h1>
+      <div class="ask">
+        <a class="btn ig" href={igDm} target="_blank" rel="noopener noreferrer" data-copy={msg}>{w.askButton}</a>
+        {w.askHint && <p class="ask-hint">{w.askHint}</p>}
+        {hasEmail && <p class="ask-alt">{w.askOther} <a href={mailLink(`About "${d.title}"`, msg)}>{w.askEmail || 'Email me'}</a></p>}
+      </div>
+      <BuyBlock art={art} medium={medium} />
+      <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+    </div>
+  </div>
+  <section class="wrap story-block">
+    {hasStory && <div class="story prose"><h2>{w.descriptionTitle}</h2><Content /></div>}
+    {pics.length > 1 && (
+      <div class="strip">
+        <h2>{w.photosTitle}</h2>
+        <ul class="photo-strip" role="list">
+          {pics.slice(1).map((p, k) => { const n = k + 1; return <li><button type="button" class="zoomable" data-lb data-full={p.src} data-cap={p.caption} aria-label={`Open photo ${n + 1} full screen${p.caption ? ': ' + p.caption : ''}`}><img src={p.src} alt={p.alt} loading="lazy" /></button>{p.caption && <span>{p.caption}</span>}</li>; })}
+        </ul>
+      </div>
+    )}
+  </section>
+  {more.length > 0 && <section class="wrap section"><h2 class="center">{w.moreTitle} {medium.name.toLowerCase()}</h2><div class="grid-plain">{more.map((y, i) => <ArtCard art={y.a} medium={y.m} i={i} />)}</div></section>}
+  {pics.length > 0 && (
+    <dialog class="lightbox" aria-label={`${d.title} photos`}>
+      <div class="lb-bar"><span class="lb-count" aria-live="polite"></span><button type="button" class="lb-close" aria-label="Close">✕</button></div>
+      <div class="lb-stage"><button type="button" class="lb-nav lb-prev" aria-label="Previous photo">‹</button><img class="lb-img" alt="" /><button type="button" class="lb-nav lb-next" aria-label="Next photo">›</button></div>
+      <p class="lb-cap"></p>
+    </dialog>
+  )}
+  <script>import '../../scripts/lightbox.js';</script>
+</Base>

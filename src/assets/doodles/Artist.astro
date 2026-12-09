@@ -1,0 +1,26 @@
+---
+// ✿ SWAP ME ✿
+// This is the placeholder for the artist's self-portrait (girl with curly hair hugging her cheeks).
+// To use your own drawing: replace the whole <svg> below with your own SVG markup,
+// or delete the <svg> and use <img src="/images/me.png" alt="Me" /> with a file in public/images/.
+// Every page that shows the artist uses this single file.
+const { class: cls = '', size = 140 } = Astro.props;
+---
+<svg class={`artist ${cls}`} width={size} height={size} viewBox="0 0 140 140" role="img" aria-label="Doodle of the artist, a girl with curly hair hugging her cheeks">
+  <g filter="url(#wobble)" stroke="var(--plum)" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--plum)" stroke="none">
+      <circle cx="38" cy="50" r="15"/><circle cx="30" cy="68" r="14"/><circle cx="32" cy="88" r="12"/><circle cx="48" cy="36" r="15"/>
+      <circle cx="70" cy="30" r="16"/><circle cx="92" cy="36" r="15"/><circle cx="104" cy="52" r="15"/><circle cx="110" cy="70" r="14"/><circle cx="108" cy="88" r="12"/>
+    </g>
+    <path d="M42 126q-6-18 6-24h44q12 6 6 24z" fill="var(--coral)" />
+    <rect x="62" y="92" width="16" height="14" fill="var(--peach)" />
+    <ellipse cx="70" cy="68" rx="30" ry="33" fill="var(--peach)" />
+    <path d="M42 56q10-22 28-18q18-4 28 18q-14-10-28-6q-14-4-28 6z" fill="var(--plum)" stroke="none" />
+    <path d="M56 66q3-4 6 0M78 66q3-4 6 0" fill="none" />
+    <ellipse cx="52" cy="78" rx="6" ry="4" fill="var(--pink)" stroke="none" />
+    <ellipse cx="88" cy="78" rx="6" ry="4" fill="var(--pink)" stroke="none" />
+    <path d="M64 82q6 6 12 0" fill="none" />
+    <circle cx="44" cy="82" r="9" fill="var(--peach)" /><circle cx="96" cy="82" r="9" fill="var(--peach)" />
+    <path d="M36 112q4-22 10-26M104 112q-4-22-10-26" fill="none" />
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+---
+/**
+ * Curio the cat — MASTER drawing. Every pose in this folder wraps this file.
+ * Distinct features: coral paint-splash on the left ear, yellow star on the forehead,
+ * lavender painter's beret, blue-paint-dipped tail tip.
+ *
+ * Props: face = smile | happy | wink | grumpy | shades   beret = true/false   tail = true/false
+ * Slots: "back" (drawn behind the body), default (arms & props drawn in front).
+ */
+const { face = 'smile', beret = true, tail = true, size = 160, class: cls = '', label = 'Curio the cat' } = Astro.props;
+const ink = '#3b2a2a';
+---
+<svg class={`curio-cat ${cls}`} viewBox="0 0 200 200" width={size} height={size} role="img" aria-label={label}>
+  <g filter="url(#wobble)" stroke={ink} stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <slot name="back" />
+    {tail && (
+      <g class="cat-tail" style="transform-box:view-box;transform-origin:156px 156px">
+        <path pathLength="100" d="M154 158 Q190 160 188 126 Q187 110 172 114" fill="none" stroke={ink} stroke-width="15" />
+        <path pathLength="100" d="M154 158 Q190 160 188 126 Q187 110 172 114" fill="none" stroke="#fffdf8" stroke-width="7" stroke-dasharray="76 100" />
+        <path pathLength="100" d="M154 158 Q190 160 188 126 Q187 110 172 114" fill="none" stroke="#7fb4ea" stroke-width="7" stroke-dasharray="0 76 24" />
+      </g>
+    )}
+    <ellipse cx="70" cy="172" rx="17" ry="10" fill="#fffdf8" />
+    <ellipse cx="130" cy="172" rx="17" ry="10" fill="#fffdf8" />
+    <path d="M50 86 C42 58 44 38 53 30 C66 32 82 42 94 56Z" fill="#fffdf8" />
+    <path d="M150 86 C158 58 156 38 147 30 C134 32 118 42 106 56Z" fill="#fffdf8" />
+    <path d="M148 70 C150 58 150 48 147 42 C140 46 134 50 130 55Z" fill="#f6b5c0" stroke="none" />
+    <path d="M42 112 C40 66 68 50 100 50 C132 50 160 66 158 112 C161 150 148 171 100 171 C52 171 39 150 42 112Z" fill="#fffdf8" />
+    <!-- coral paint splash over the LEFT ear -->
+    <g stroke="none" fill="#ec7a5c">
+      <path d="M52 34 C64 32 76 40 85 52 C76 55 74 66 64 62 C58 72 47 66 47 56 C42 48 45 40 52 34Z" />
+      <circle cx="88" cy="66" r="3.4" /><circle cx="57" cy="76" r="2.6" /><circle cx="42" cy="68" r="2.2" />
+    </g>
+    <!-- face -->
+    {face === 'smile' && <g><circle cx="76" cy="108" r="5" fill={ink} stroke="none" /><circle cx="124" cy="108" r="5" fill={ink} stroke="none" /><path d="M90 116 Q95 124 100 116 Q105 124 110 116" fill="none" stroke-width="3.6" /></g>}
+    {face === 'happy' && <g fill="none" stroke-width="4"><path d="M69 111 Q76 101 83 111" /><path d="M117 111 Q124 101 131 111" /><path d="M91 115 Q100 132 109 115Z" fill="#f08aa0" stroke-width="3.4" /></g>}
+    {face === 'wink' && <g><circle cx="76" cy="108" r="5" fill={ink} stroke="none" /><path d="M116 110 L124 105 L132 110" fill="none" stroke-width="4" /><path d="M90 116 Q95 124 100 116 Q105 124 110 116" fill="none" stroke-width="3.6" /></g>}
+    {face === 'grumpy' && <g fill="none" stroke-width="4"><path d="M66 98 L84 107 L66 116" /><path d="M134 98 L116 107 L134 116" /><path d="M84 114 L116 114 L110 140 L90 140Z" fill="#f08aa0" stroke-width="3.6" /></g>}
+    {face === 'shades' && <g><path d="M60 98 H92 V112 Q92 122 76 122 Q60 122 60 112Z" fill={ink} stroke-width="3" /><path d="M108 98 H140 V112 Q140 122 124 122 Q108 122 108 112Z" fill={ink} stroke-width="3" /><path d="M92 102 H108" fill="none" stroke-width="3.5" /><path d="M66 103 L74 101" stroke="#fff" stroke-width="2.4" /><path d="M114 103 L122 101" stroke="#fff" stroke-width="2.4" /><path d="M91 131 Q96 138 100 131 Q104 138 109 131" fill="none" stroke-width="3.4" /></g>}
+    <g stroke="none" fill="#f6b5c0" opacity=".95"><ellipse cx="62" cy="121" rx="10" ry="6.5" /><ellipse cx="138" cy="121" rx="10" ry="6.5" /></g>
+    <path d="M40 106 L22 101 M40 117 L24 122 M160 106 L178 101 M160 117 L176 122" fill="none" stroke-width="3.2" />
+    <!-- forehead star -->
+    <path d="M100 68 L103.800 77 L113 80 L103.800 83 L100 92 L96.200 83 L87 80 L96.200 77Z" fill="#f7d774" stroke-width="2.600" />
+    <!-- beret -->
+    {beret && (
+      <g transform="rotate(-7 104 50)">
+        <path d="M104 38 Q106 28 114 29" fill="none" stroke-width="4" />
+        <path d="M72 62 C70 42 90 34 108 36 C128 38 140 48 138 62 C120 70 90 70 72 62Z" fill="#c7b8e6" />
+        <path d="M84 46 Q96 40 108 42" fill="none" stroke="#fffdf8" stroke-width="3" opacity=".8" />
+      </g>
+    )}
+    <slot />
+  </g>
+</svg>

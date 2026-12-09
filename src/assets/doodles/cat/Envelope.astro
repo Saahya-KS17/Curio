@@ -1,0 +1,9 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" size={size} class={cls} label="Curio the cat holding a love letter">
+  <g filter="url(#crayon)"><path d="M236 408 H368 V478 H236Z" fill="#f9cdd6" stroke="#3b2a2a" stroke-width="8" stroke-linejoin="round" /><path d="M236 408 L302 452 L368 408" fill="#fbd9e0" stroke="#3b2a2a" stroke-width="6" stroke-linejoin="round" /><path d="M302 466 C290 454 288 440 298 438 C302 437 302 442 302 444 C302 442 304 437 308 438 C318 440 316 454 302 466Z" fill="#e8546e" stroke="#3b2a2a" stroke-width="4" /></g>
+  <Arm x={236} y={414} r={20} /><Arm x={368} y={414} r={20} />
+  <g fill="#f08aa0" stroke="#3b2a2a" stroke-width="4" filter="url(#crayon)"><path d="M130 250 C108 234 114 214 128 218 C134 220 134 226 134 228 C136 224 142 220 148 224 C160 232 150 246 130 250Z" /><path d="M490 190 C474 178 478 164 488 168 C492 169 492 174 492 176 C494 172 500 169 504 172 C512 178 506 188 490 190Z" /></g>
+</CatBase>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+design-inspo/
+
+# Vercel / secrets
+.vercel/
+.env
+.env.*
+.claude/settings.local.json

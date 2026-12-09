@@ -1,0 +1,20 @@
+---
+const { class: cls = '', size = 120 } = Astro.props;
+---
+<svg class={`cat ${cls}`} width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <g filter="url(#wobble)" stroke="var(--plum)" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round">
+    <path class="cat-tail" style="transform-origin:88px 100px" d="M88 100q28-4 24-30q-2-10-10-6" fill="none" stroke-width="7" stroke="var(--plum)" />
+    <path class="cat-tail" style="transform-origin:88px 100px" d="M88 100q28-4 24-30q-2-10-10-6" fill="none" stroke-width="3.500" stroke="var(--peach)" />
+    <path class="cat-body" d="M30 108q-6-34 14-44h32q20 10 14 44z" fill="var(--peach)" />
+    <path d="M32 40l-2-22 16 10zM88 40l2-22-16 10z" fill="var(--peach)" />
+    <path d="M33 33l-1-9 6 4zM87 33l1-9-6 4z" fill="var(--pink)" stroke="none" />
+    <ellipse cx="60" cy="52" rx="30" ry="25" fill="var(--peach)" />
+    <path d="M44 42q3-3 6 0M70 42q3-3 6 0" fill="none" class="cat-eyes" />
+    <ellipse class="cat-eye" cx="48" cy="50" rx="2.600" ry="3.600" fill="var(--plum)" stroke="none" />
+    <ellipse class="cat-eye" cx="72" cy="50" rx="2.600" ry="3.600" fill="var(--plum)" stroke="none" />
+    <path d="M57 58l3 3l3-3z" fill="var(--coral)" stroke-width="1.500" />
+    <path d="M60 61q-4 6-9 3M60 61q4 6 9 3" fill="none" stroke-width="2" />
+    <path d="M36 56l-14-2M36 61l-14 4M84 56l14-2M84 61l14 4" fill="none" stroke-width="1.600" />
+    <path d="M48 28q-2-8 2-12M62 25q0-8 4-10" fill="none" stroke-width="2" opacity=".5" />
+  </g>
+</svg>

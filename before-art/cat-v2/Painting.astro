@@ -1,0 +1,15 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="happy" size={size} class={cls} label="Curio the cat painting with a big brush">
+  <g transform="rotate(-22 40 120)">
+    <rect x="34" y="82" width="13" height="92" rx="5" fill="#c7b8e6" />
+    <rect x="32" y="70" width="17" height="15" rx="3" fill="#cfd3da" />
+    <path d="M30 71 Q28 34 41 14 Q54 34 52 71Z" fill="#f7d774" />
+    <path d="M32 40 Q41 30 50 40 Q50 22 41 14 Q32 22 32 40Z" fill="#ec7a5c" stroke="none" />
+  </g>
+  <Arm d="M56 138 Q40 138 40 120" />
+  <Arm d="M146 138 Q160 150 150 162" />
+  <circle cx="162" cy="40" r="7" fill="#ec7a5c" stroke-width="3" /><circle cx="180" cy="62" r="5" fill="#bfe0ef" stroke-width="3" />
+</CatBase>

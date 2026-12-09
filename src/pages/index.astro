@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import ArtCard from '../components/ArtCard.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import MediumIcon from '../assets/doodles/MediumIcon.astro';
+import Cat from '../assets/doodles/cat/Cat.astro';
+import { site } from '../lib/site';
+import { getArt } from '../lib/art';
+import { getPage } from '../lib/pages';
+import { features } from '../config/features';
+
+const { d } = await getPage('home');
+const { mediums, art } = await getArt();
+const featured = [...art.filter((x) => x.a.data.featured), ...art.filter((x) => !x.a.data.featured)].slice(0, 6); // featured first, topped up with the newest
+// The Workshops section only exists while "Show Workshops on my website" is on (Site settings).
+const WorkshopsHome = features.workshops ? (await import('../features/workshops/HomeWorkshops.astro')).default : null;
+---
+<Base title={d.seoTitle || undefined} description={d.seoDescription}>
+  <section class="hero4 wrap">
+    <div class="hero4-cat"><Cat pose="waving" size={230} /></div>
+    <div class="hero4-text">
+      <h1>{site.siteName}</h1>
+      <p class="hero4-tag">{site.tagline}</p>
+      <p class="hero4-intro">{d.heroIntro}</p>
+      <p class="hero4-cta"><a class="btn" href="/work/">{d.heroPrimaryButton}</a> <a class="btn alt" href="/contact/">{d.heroSecondaryButton}</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sel-h">
+    <div class="wrap">
+      <div class="center"><h2 id="sel-h">{d.selectedTitle}</h2><span class="squiggle"></span></div>
+      <ul class="strip-cards" role="list">
+        {featured.map((x, i) => <li><ArtCard art={x.a} medium={x.m} i={i} /></li>)}
+      </ul>
+      <p class="center" style="margin-top:1.2rem"><a class="btn" href="/work/">{d.selectedButton}</a></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="make-h">
+    <div class="wrap">
+      <div class="center"><h2 id="make-h">{d.makeTitle}</h2><span class="squiggle"></span></div>
+      <ul class="make-grid">
+        {mediums.map((m) => (
+          <li><a href={`/work/?medium=${m.id}`}><span class="orb"><MediumIcon medium={m.icon} image={m.iconImage} size={56} /></span><strong>{m.name}</strong>{m.blurb && <small>{m.blurb}</small>}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {WorkshopsHome && <WorkshopsHome />}
+
+  <section class="section band-yellow torn-top torn-bottom" aria-labelledby="hi-h">
+    <div class="wrap about-snip">
+      <Cat pose="heart" size={150} />
+      <div>
+        <h2 id="hi-h">{d.aboutTitle}</h2>
+        <p>{site.aboutShort}</p>
+        <a class="arrow-link" href="/about/">{d.aboutButton}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="msg-h">
+    <div class="wrap center">
+      <h2 id="msg-h">{d.helloTitle}</h2><span class="squiggle"></span>
+      <p class="lede">{d.helloText}</p>
+      <ContactButtons />
+    </div>
+  </section>
+</Base>

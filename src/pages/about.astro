@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from '../assets/doodles/cat/Cat.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import { getPage } from '../lib/pages';
+const { d, Content } = await getPage('about');
+---
+<Base title={d.seoTitle} description={d.seoDescription}>
+  <article class="wrap about4">
+    <div class="about4-cat"><Cat pose="painting" size={220} /></div>
+    <h1>{d.title}</h1><span class="squiggle"></span>
+    <div class="story-text"><Content /></div>
+    <div class="about4-cat second"><Cat pose="sprout" size={170} /></div>
+    <h2>{d.contactTitle}</h2>
+    <p>{d.contactText}</p>
+    <ContactButtons text={d.contactMessage} />
+    <p style="margin-top:1.5rem"><a class="arrow-link" href="/work/">{d.workButton}</a></p>
+  </article>
+</Base>

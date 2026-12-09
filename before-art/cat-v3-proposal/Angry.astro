@@ -1,0 +1,9 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="grumpy" size={size} class={cls} label="Curio the cat, grumpy and shouting">
+  <Arm d="M52 136 Q34 126 38 104" /><Arm d="M148 136 Q166 126 162 104" />
+  <g fill="none" stroke="#e03c3c" stroke-width="4.400"><path d="M150 36 Q160 40 164 30 M150 54 Q160 50 164 60 M178 36 Q168 40 164 30 M178 54 Q168 50 164 60" /></g>
+  <g fill="none" stroke-width="3.400"><path d="M18 82 L8 76 M16 140 L6 144 M184 82 L194 76 M186 140 L196 144" /></g>
+</CatBase>

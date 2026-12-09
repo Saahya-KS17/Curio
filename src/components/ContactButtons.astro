@@ -1,0 +1,11 @@
+---
+import { igDm, hasEmail, mailLink } from '../lib/contact';
+import { site } from '../lib/site';
+// General "get in touch" buttons: Instagram DM first, then email (hidden until an email is set in Site settings).
+// WhatsApp is kept for Workshops only (see src/lib/contact.ts).
+const { text = "Hi Curio! I found your website and I'd like to ask about your work.", subject = 'Hello from your website', big = false, class: cls = '' } = Astro.props;
+---
+<div class={`contact-btns ${big ? 'big' : ''} ${cls}`}>
+  <a class="btn ig" href={igDm} target="_blank" rel="noopener noreferrer">{site.buttons.instagram}</a>
+  {hasEmail && <a class="btn ghost" href={mailLink(subject, text)}>{site.buttons.email}</a>}
+</div>

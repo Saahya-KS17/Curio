@@ -1,0 +1,13 @@
+---
+import CatBase from './CatBase.astro'; import Arm from './Arm.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" size={size} class={cls} label="Curio the cat writing in a diary">
+  <path d="M34 152 L100 160 L166 152 L174 192 L100 200 L26 192Z" fill="#fffdf8" />
+  <path d="M100 160 V200" fill="none" stroke-width="3" />
+  <path d="M42 168 L90 174 M42 180 L90 186 M110 174 L158 168 M110 186 L158 180" fill="none" stroke="#9c8a8a" stroke-width="3" />
+  <Arm d="M142 138 Q150 150 130 160" />
+  <g transform="rotate(32 70 140)"><rect x="64" y="90" width="12" height="60" rx="2" fill="#f7d774" /><path d="M64 150 L70 166 L76 150Z" fill="#f2d3a8" stroke-width="3" /><rect x="64" y="82" width="12" height="10" rx="2" fill="#f6b5c0" /></g>
+  <Arm d="M58 136 Q54 150 78 158" />
+  <path d="M168 78 C160 70 164 62 170 64 C173 65 174 67 174 69 C175 66 179 64 182 66 C187 70 180 76 168 78Z" fill="#f08aa0" stroke="none" />
+</CatBase>

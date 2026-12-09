@@ -1,0 +1,12 @@
+---
+import CatBase from './CatBase.astro';
+const { size = 160, class: cls = '' } = Astro.props;
+---
+<CatBase face="smile" tail={false} size={size} class={cls} label="Curio the cat typing a quote on a laptop">
+  <path d="M40 128 H160 Q164 128 164 132 V176 H36 V132 Q36 128 40 128Z" fill="#d6dae0" />
+  <path d="M26 176 H174 L166 190 H34Z" fill="#b9bec7" />
+  <path d="M94 148 L97 142 L100 148 L103 142 L106 148 Q108 156 100 158 Q92 156 94 148Z" fill="#fffdf8" stroke-width="2.600" />
+  <circle cx="72" cy="128" r="9" fill="#fffdf8" /><circle cx="128" cy="128" r="9" fill="#fffdf8" />
+  <path d="M130 18 H186 Q196 18 196 28 V44 Q196 54 186 54 H170 L162 66 L158 54 H130 Q120 54 120 44 V28 Q120 18 130 18Z" fill="#fff" stroke-width="3.400" />
+  <g class="typing-dots" stroke="none" fill="#3b2a2a"><circle cx="142" cy="36" r="4" /><circle cx="158" cy="36" r="4" /><circle cx="174" cy="36" r="4" /></g>
+</CatBase>

@@ -1,0 +1,24 @@
+---
+import Cat from '../assets/doodles/cat/Cat.astro';
+import Star from '../assets/doodles/Star.astro';
+import { site, nav } from '../lib/site';
+import { features } from '../config/features';
+import { igProfile, igHandle, email, hasEmail, mailLink, waCommunity } from '../lib/contact';
+---
+<footer class="site-footer">
+  <div class="footer-inner wrap">
+    <div class="footer-brand">
+      <p class="logo-word small">{site.siteName}<Star size={14} color="var(--yellow)" /></p>
+      <p>{site.tagline}</p>
+      <p class="muted">{site.footer.note}</p>
+    </div>
+    <nav aria-label="Footer"><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+    <div class="footer-contact">
+      <p><a href={igProfile} target="_blank" rel="noopener noreferrer">{site.footer.instagramLabel} @{igHandle}</a></p>
+      {features.workshops && waCommunity && <p><a href={waCommunity} target="_blank" rel="noopener noreferrer">{site.buttons.whatsappCommunity}</a></p>}
+      {hasEmail && <p><a href={mailLink()}>{email}</a></p>}
+    </div>
+  </div>
+  <div class="footer-cat"><Cat pose="heart" size={92} /></div>
+  <p class="footer-small">© {new Date().getFullYear()} {site.siteName} · {site.footer.copyright}</p>
+</footer>

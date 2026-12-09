@@ -1,0 +1,76 @@
+---
+// DORMANT: only built while "Show Workshops on my website" is ON (Site settings). All wording comes from src/content/pages/workshops.md.
+import Cat from '../../assets/doodles/cat/Cat.astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../assets/doodles/Placeholder.astro';
+import { fmtDate, inr } from './format';
+import { getMediums } from '../../lib/mediums';
+import { getPage } from '../../lib/pages';
+import { workshopContact } from '../../lib/contact';
+const { d: p } = await getPage('workshops');
+const mediumList = await getMediums();
+const mediumNames = Object.fromEntries(mediumList.map((m) => [m.id, m.name]));
+const all = (await getCollection('workshops')).sort((a, b) => +a.data.date - +b.data.date);
+const now = new Date();
+const upcoming = all.filter((w) => w.data.date >= now);
+const past = all.filter((w) => w.data.date < now).reverse();
+---
+<Base title={p.seoTitle} description={p.seoDescription}>
+  <section class="page-head wrap">
+    <Cat pose="sprout" size={130} />
+    {p.eyebrow && <p class="eyebrow">{p.eyebrow}</p>}
+    <h1>{p.title}</h1><span class="squiggle"></span>
+    <p class="lede">{p.intro}</p>
+  </section>
+
+  <section class="wrap section" style="padding-top:2rem">
+    {upcoming.length === 0 ? (
+      <div class="coming-soon center">
+        <h2>{p.comingSoonTitle}</h2>
+        <p class="lede">{p.comingSoonText}</p>
+        {(() => { const a = workshopContact(p.askMessage); return <a class={`btn ${a.wa ? 'wa' : 'ig'}`} href={a.href} target="_blank" rel="noopener noreferrer">{a.label || p.askButton}</a>; })()}
+      </div>
+    ) : (
+      <>
+        <h2 class="center">{p.upcomingTitle}</h2>
+        <div class="tickets">
+          {upcoming.map((w, i) => {
+            const left = w.data.seatsLeft ?? w.data.seats;
+            return (
+              <article class="ticket" style={`--r:${i % 2 ? 0.8 : -0.8}deg`}>
+                <div class="ticket-main">
+                  <span class="badge">{mediumNames[w.data.medium] ?? w.data.medium}</span>
+                  <h3>{w.data.title}</h3>
+                  <div class="ticket-meta"><span>{fmtDate(w.data.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>{w.data.time && <span>{w.data.time}</span>}<span>{w.data.online ? 'Online' : w.data.venue}</span></div>
+                  {w.data.online && w.data.venue && <p class="muted" style="margin:.2rem 0 0">{w.data.venue}</p>}
+                  {w.data.includes.length > 0 && <><h4 style="margin:.6rem 0 0">{p.whatsIncluded}</h4><ul>{w.data.includes.map((x) => <li>{x}</li>)}</ul></>}
+                  {left > 0
+                    ? (() => { const a = workshopContact(`${p.askMessage} (${w.data.title}, ${fmtDate(w.data.date)})`); return <a class={`btn ${a.wa ? 'wa' : 'ig'}`} href={a.href} target="_blank" rel="noopener noreferrer">{a.label || p.joinButton}</a>; })()
+                    : <p><strong>{p.fullyBooked}</strong></p>}
+                </div>
+                {w.data.price ? <div class="ticket-stub"><span class="big">{inr(w.data.price)}</span></div> : null}
+              </article>
+            );
+          })}
+        </div>
+      </>
+    )}
+  </section>
+
+  {past.length > 0 && (
+    <section class="section band-lav torn-top torn-bottom">
+      <div class="wrap">
+        <h2 class="center">{p.pastTitle}</h2>
+        <div class="grid-plain" style="margin-top:1.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+          {past.map((w, i) => (
+            <figure class="polaroid tape" style={`--r:${i % 2 ? 2 : -2}deg`}>
+              <div class="pic"><Placeholder medium={w.data.medium} mediumName={mediumNames[w.data.medium] ?? ''} seed={w.id} label={w.data.title} /></div>
+              <figcaption>{w.data.title}<br /><small class="muted">{fmtDate(w.data.date, { month: 'long', year: 'numeric' })}</small></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

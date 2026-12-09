@@ -1,0 +1,40 @@
+---
+import TagIcon from './TagIcon.astro';
+const keys = [
+  { href: '/', label: 'Home', icon: 'cottage', tint: '#f7e3a0' },
+  { href: '/work/', label: 'Work', icon: 'gallery', tint: '#fbd0b4' },
+  { href: '/workshops/', label: 'Workshops', icon: 'workshops', tint: '#d4e6cb' },
+  { href: '/about/', label: 'About', icon: 'meet', tint: '#fbd9e0' },
+  { href: '/work-with-me/', label: 'Work With Me', icon: 'write', tint: '#dcd2f2' },
+  { href: '/studio/', label: 'The Studio', icon: 'studio', tint: '#cfe7f3' },
+];
+---
+<div class="keyrack" id="keyrack" role="dialog" aria-modal="true" aria-label="Site navigation: where to?" hidden>
+  <div class="rack-wall">
+    <button class="icon-btn rack-close" id="rack-close" type="button" aria-label="Close menu">✕</button>
+    <h2 class="rack-title">Where to?</h2>
+    <p class="rack-sub">Pick a key, any key ✦</p>
+    <nav aria-label="Pages">
+      <ul class="rack-grid">
+        {keys.map((k, i) => (
+          <li style={`--i:${i};--tint:${k.tint}`}>
+            <a class="key-tag" href={k.href} data-key>
+              <span class="rail" aria-hidden="true"></span>
+              <span class="hang">
+                <svg class="the-key" viewBox="0 0 30 60" width="30" height="60" aria-hidden="true"><g stroke="#3b2a2a" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round" fill="#f7d774"><circle cx="15" cy="10" r="7.500" /><circle cx="15" cy="10" r="2.600" fill="#fff6e6" /><path d="M15 17.500 V52 M15 40 H22 M15 47 H20" fill="none" stroke-width="4.200" /></g></svg>
+                <span class="string" aria-hidden="true"></span>
+                <span class="tag-card"><TagIcon name={k.icon} size={40} /><span class="tag-label">{k.label}</span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="rack-tools" role="group" aria-label="Settings">
+      <button class="chip" type="button" data-toggle="theme"><span data-theme-icon>☀</span> <span data-theme-text>Day</span></button>
+      <button class="chip" type="button" data-toggle="sound" aria-pressed="false"><span data-sound-icon>🔇</span> <span data-sound-text>Sound off</span></button>
+      <button class="chip" type="button" data-toggle="motion" aria-pressed="true"><span>✨</span> <span data-motion-text>Motion on</span></button>
+      <button class="chip" type="button" data-open-search><span>🔍</span> Search</button>
+    </div>
+  </div>
+</div>

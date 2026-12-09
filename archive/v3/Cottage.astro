@@ -1,0 +1,233 @@
+---
+import Waving from '../assets/doodles/cat/Waving.astro';
+import Sunglasses from '../assets/doodles/cat/Sunglasses.astro';
+import CatBase from '../assets/doodles/cat/CatBase.astro';
+// Scalloped roof tiles, generated once at build time.
+import { hatch } from '../lib/sketch';
+const tiles = (x0: number, x1: number, y0: number, y1: number, step = 26, w = 40) => {
+  let d = '';
+  let row = 0;
+  for (let y = y0; y <= y1; y += step, row++) {
+    for (let x = x0 - (row % 2 ? w / 2 : 0); x < x1; x += w) d += `M${x} ${y}a${w / 2} ${w / 2} 0 0 0 ${w} 0`;
+  }
+  return d;
+};
+const mainTiles = tiles(250, 670, 278, 388);
+const annexTiles = tiles(600, 810, 452, 484, 18, 30);
+const dormerTiles = tiles(450, 590, 244, 262, 14, 24);
+const awning = Array.from({ length: 5 }, (_, i) => 624 + i * 33.2);
+const pickets = (x: number, n: number) => Array.from({ length: n }, (_, i) => x + i * 22);
+const eave = hatch(300, 392, 320, 22, 7, -55, 2);
+const wallFoot = hatch(300, 590, 320, 18, 8, -50, 5);
+const boxShade1 = hatch(322, 566, 66, 12, 6, -45, 8);
+const boxShade2 = hatch(536, 566, 66, 12, 6, -45, 9);
+const annexShade = hatch(620, 486, 170, 18, 7, -50, 3);
+const stars = [[80, 60], [190, 120], [300, 50], [420, 100], [520, 40], [640, 90], [720, 40], [930, 70], [980, 150], [60, 200], [250, 190], [840, 220]];
+---
+<div class="scene-wrap cottage-wrap" data-scene="cottage">
+  <div class="scene-zoom" data-zoom>
+    <svg class="scene cottage" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Curio's Cottage: an illustrated cottage. The hotspots are links: the front door leads into the studio, the mailbox to contact, the shop window to the shop, the chalkboard to workshops and the dormer window to the about page." xmlns="http://www.w3.org/2000/svg" data-desktop-box="0 0 1000 760" data-mobile-box="236 30 450 990">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-a" /><stop offset="1" class="sky-b" /></linearGradient>
+        <radialGradient id="lampG"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95" /><stop offset="1" stop-color="#ffe08a" stop-opacity="0" /></radialGradient>
+        <linearGradient id="doorwayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd890" /><stop offset="1" stop-color="#f4a267" /></linearGradient>
+        <clipPath id="roofClip"><path d="M262 388 L318 262 Q322 252 334 252 H586 Q598 252 602 262 L658 388Z" /></clipPath>
+        <clipPath id="annexClip"><path d="M604 486 L632 440 H778 L806 486Z" /></clipPath>
+        <clipPath id="dormerClip"><path d="M452 276 L520 212 L588 276Z" /></clipPath>
+        <clipPath id="dormerWin"><path d="M495 334 V292 A25 25 0 0 1 545 292 V334Z" /></clipPath>
+        <symbol id="cloud" viewBox="0 0 80 46"><path d="M10 42 Q0 42 3 31 Q6 21 17 23 Q21 8 38 10 Q54 3 60 20 Q76 20 76 33 Q76 42 64 42Z" fill="#fff" stroke="#3b2a2a" stroke-width="3.500" stroke-linejoin="round" /></symbol>
+        <symbol id="tulip" viewBox="0 0 30 56"><path d="M15 54 Q13 36 15 24" fill="none" stroke="#5f8a52" stroke-width="3.500" stroke-linecap="round" /><path d="M15 46 Q2 44 3 32 Q14 36 15 46Z M15 42 Q28 40 27 28 Q16 32 15 42Z" fill="#a8c69a" stroke="#3b2a2a" stroke-width="2.600" stroke-linejoin="round" /><path d="M6 14 Q6 4 10 3 L15 10 L20 3 Q24 4 24 14 Q24 26 15 26 Q6 26 6 14Z" fill="#ec7a5c" stroke="#3b2a2a" stroke-width="3" stroke-linejoin="round" /></symbol>
+        <symbol id="bush" viewBox="0 0 90 70"><path d="M6 66 Q0 46 14 38 Q12 22 30 20 Q36 6 54 12 Q72 8 76 28 Q92 36 84 54 Q86 66 78 66Z" fill="#a8c69a" stroke="#3b2a2a" stroke-width="3.600" stroke-linejoin="round" /><g fill="#fffdf8" stroke="#3b2a2a" stroke-width="1.800"><circle cx="26" cy="42" r="5.500" /><circle cx="52" cy="28" r="5.500" /><circle cx="68" cy="48" r="5.500" /><circle cx="40" cy="56" r="4.500" /></g><g fill="#f7d774" stroke="none"><circle cx="26" cy="42" r="2" /><circle cx="52" cy="28" r="2" /><circle cx="68" cy="48" r="2" /><circle cx="40" cy="56" r="1.800" /></g></symbol>
+        <symbol id="flowerbox" viewBox="0 0 80 30"><path d="M4 16 H76 L72 30 H8Z" fill="#c98f5a" stroke="#3b2a2a" stroke-width="3.200" stroke-linejoin="round" /><path d="M6 16 Q10 4 20 10 Q26 0 36 8 Q46 -2 54 8 Q66 2 72 12 Q76 14 74 16Z" fill="#a8c69a" stroke="#3b2a2a" stroke-width="2.800" stroke-linejoin="round" /><g stroke="#3b2a2a" stroke-width="1.600"><circle cx="18" cy="10" r="4.500" fill="#fffdf8" /><circle cx="40" cy="6" r="4.500" fill="#f6b5c0" /><circle cx="62" cy="9" r="4.500" fill="#fffdf8" /></g></symbol>
+      </defs>
+
+      <!-- sky -->
+      <rect x="-2000" y="-200" width="5000" height="1400" fill="url(#skyG)" />
+      <g class="stars" fill="#fff6c8" stroke="none">{stars.map(([x, y]) => <path d={`M${x} ${y - 8} L${x + 2.4} ${y - 2.4} L${x + 8} ${y} L${x + 2.4} ${y + 2.4} L${x} ${y + 8} L${x - 2.4} ${y + 2.4} L${x - 8} ${y} L${x - 2.4} ${y - 2.4}Z`} />)}</g>
+      <g filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round">
+        <g class="sun" data-mt="translate(-250 -10)"><circle cx="860" cy="118" r="44" fill="#f7d774" /><g stroke-linecap="round" stroke-width="4">{Array.from({ length: 10 }, (_, i) => <line x1="860" y1="52" x2="860" y2="64" transform={`rotate(${i * 36} 860 118)`} />)}</g></g>
+        <g class="moon" data-mt="translate(-250 -10)"><path d="M880 80 A46 46 0 1 0 880 168 A36 36 0 1 1 880 80Z" fill="#fff3c4" /></g>
+      </g>
+      <g class="clouds" data-mt="translate(70 -40)"><use class="cloud c1" href="#cloud" x="90" y="120" width="170" height="98" /><use class="cloud c2" href="#cloud" x="640" y="40" width="130" height="75" /><use class="cloud c3" href="#cloud" x="420" y="170" width="100" height="58" /></g>
+
+      <!-- hills & trees -->
+      <g filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-2000 610 H-10 Q120 548 260 580 Q430 560 560 592 Q760 556 1010 590 H3000 V1300 H-2000Z" class="f-hill" />
+        <g class="tree"><rect x="140" y="552" width="22" height="72" rx="5" fill="#c98f5a" /><circle cx="150" cy="504" r="64" class="f-tree" /><path d="M118 490 q6-4 10 2 M160 470 q6-4 10 2 M150 520 q6-4 10 2" fill="none" stroke-width="3" opacity=".6" /></g>
+        <g class="tree"><rect x="226" y="584" width="16" height="44" rx="4" fill="#c98f5a" /><circle cx="234" cy="556" r="38" class="f-tree2" /></g>
+        <g class="tree"><rect x="868" y="540" width="24" height="86" rx="5" fill="#c98f5a" /><circle cx="880" cy="486" r="72" class="f-tree" /><path d="M850 476 q6-4 10 2 M894 456 q6-4 10 2 M880 510 q6-4 10 2" fill="none" stroke-width="3" opacity=".6" /></g>
+        <g class="tree"><rect x="800" y="580" width="16" height="46" rx="4" fill="#c98f5a" /><circle cx="808" cy="552" r="40" class="f-tree2" /></g>
+      </g>
+
+      <!-- THE HOUSE -->
+      <g filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- chimney (behind roof) -->
+        <rect x="330" y="196" width="36" height="120" class="f-brick" />
+        <path d="M330 222 H366 M330 248 H366 M330 274 H366 M348 196 V222 M338 222 V248 M358 222 V248 M348 248 V274" fill="none" stroke-width="2.600" opacity=".55" />
+        <rect x="322" y="184" width="52" height="18" rx="3" class="f-roofd" />
+        <!-- walls -->
+        <path d="M300 380 H620 V630 H300Z" class="f-wall" />
+        <path d="M300 604 H620 V630 H300Z" class="f-stone" />
+        <path d="M330 604 V630 M366 604 V630 M404 604 V630 M508 604 V630 M548 604 V630 M590 604 V630" fill="none" stroke-width="2.400" opacity=".5" />
+        <!-- main roof -->
+        <path d="M262 388 L318 262 Q322 252 334 252 H586 Q598 252 602 262 L658 388Z" class="f-roof" />
+        <g clip-path="url(#roofClip)"><path d={mainTiles} fill="none" stroke="#a3402b" stroke-width="3.600" stroke-linecap="round" /><path d="M250 376 H670 V392 H250Z" fill="#c95b3f" stroke="none" opacity=".55" /></g>
+        <path d="M262 388 L318 262 Q322 252 334 252 H586 Q598 252 602 262 L658 388Z" fill="none" />
+        <!-- windows -->
+        <g class="win-l"><path d="M326 548 V492 A26 26 0 0 1 378 492 V548Z" class="f-win" /><path d="M352 466 V548 M326 505 H378" fill="none" stroke-width="3.200" /></g>
+        <g class="win-r"><path d="M542 548 V492 A26 26 0 0 1 594 492 V548Z" class="f-win" /><path d="M568 466 V548 M542 505 H594" fill="none" stroke-width="3.200" /></g>
+        <use href="#flowerbox" x="318" y="540" width="68" height="26" />
+        <use href="#flowerbox" x="534" y="540" width="68" height="26" />
+        <!-- doorway + door -->
+        <path d="M418 630 V566 A42 42 0 0 1 502 566 V630Z" fill="url(#doorwayG)" class="doorway" />
+        <!-- porch -->
+        <path d="M372 502 L460 450 L548 502Z" class="f-wall2" stroke="none" />
+        <path d="M382 502 V536 L396 520 V502Z M538 502 V536 L524 520 V502Z" fill="#c98f5a" stroke-width="3.200" />
+        <!-- pencil shadows -->
+        <g fill="none" stroke="#c9a98c" stroke-width="2.4" opacity=".75" stroke-linecap="round"><path d={eave} /><path d={wallFoot} /><path d={boxShade1} /><path d={boxShade2} /></g>
+        <!-- name sign -->
+        <path d="M416 380 V396 M504 380 V396" fill="none" stroke-width="3" />
+        <rect x="396" y="394" width="128" height="40" rx="8" fill="#d9a56e" />
+        <path d="M402 404 H518 M402 424 H518" fill="none" stroke="#b87c47" stroke-width="2" opacity=".7" />
+        <text x="460" y="425" text-anchor="middle" class="t sign-text">Curio</text>
+        <path d="M501 400 L504 407 L511 410 L504 413 L501 420 L498 413 L491 410 L498 407Z" fill="#f7d774" stroke-width="2" />
+      </g>
+
+      <!-- shop annex -->
+      <a class="hs" href="/work/?available=1" data-hotspot="shop" data-mt="translate(-104 478) scale(.8)" aria-label="Shop window with the peach awning: see what's for sale">
+        <g class="hs-art" filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="600" y="430" width="210" height="210" fill="transparent" stroke="none" />
+          <path d="M620 484 H790 V630 H620Z" class="f-wall2" />
+          <path d="M620 606 H790 V630 H620Z" class="f-stone" />
+          <path d="M604 486 L632 440 H778 L806 486Z" class="f-roof" />
+          <path d={annexShade} fill="none" stroke="#c9a98c" stroke-width="2.4" opacity=".7" />
+          <g clip-path="url(#annexClip)"><path d={annexTiles} fill="none" stroke="#a3402b" stroke-width="3" stroke-linecap="round" /></g>
+          <rect x="660" y="486" width="86" height="22" rx="5" fill="#d9a56e" /><text x="703" y="503" text-anchor="middle" class="t shop-text">Shop</text>
+          <rect x="636" y="540" width="138" height="72" rx="6" class="f-shopglass" />
+          <path d="M705 540 V612 M636 576 H774" fill="none" stroke-width="3" />
+          <g stroke-width="2.600"><rect x="648" y="552" width="26" height="30" fill="#f7d774" /><path d="M652 576 L660 566 L666 574 L670 570" fill="none" /><rect x="684" y="560" width="14" height="20" fill="#f6b5c0" /><rect x="716" y="550" width="30" height="34" fill="#c7b8e6" /><circle cx="731" cy="566" r="7" fill="#fffdf8" /><rect x="752" y="566" width="16" height="16" fill="#a8c69a" /></g>
+          <rect x="628" y="612" width="154" height="10" rx="3" fill="#c98f5a" />
+          {awning.map((x, i) => <path d={`M${x} 506 H${x + 33.2} V532 a16.6 16.6 0 0 1 -33.2 0Z`} fill={i % 2 ? '#fff1e0' : '#f9c19a'} />)}
+          <path d="M624 506 H790" fill="none" stroke-width="5" />
+        </g>
+        <g class="hs-label" transform="translate(706 424)"><rect x="-62" y="-22" width="124" height="34" rx="17" /><text text-anchor="middle" y="2">Visit the shop</text></g>
+      </a>
+
+      <!-- DORMER → about -->
+      <a class="hs" href="/about/" data-hotspot="dormer" aria-label="Dormer window with Curio the cat peeking out: meet the artist">
+        <g class="hs-art" filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="448" y="196" width="140" height="160" fill="transparent" stroke="none" />
+          <path d="M470 340 V268 L520 226 L570 268 V340Z" class="f-wall" />
+          <path d="M495 334 V292 A25 25 0 0 1 545 292 V334Z" class="f-win" />
+          <g clip-path="url(#dormerWin)"><g class="peek" transform="translate(486 272)"><CatBase face="smile" size={68} label="Curio peeking out of the window" /></g></g>
+          <path d="M520 268 V334 M495 300 H545" fill="none" stroke-width="3" />
+          <use href="#flowerbox" x="488" y="326" width="64" height="24" />
+          <path d="M458 276 L520 214 L582 276" fill="none" stroke="#3b2a2a" stroke-width="20" />
+          <path d="M458 276 L520 214 L582 276" fill="none" stroke="#ec7a5c" stroke-width="12" />
+          <path d="M520 256 C512 249 513 240 519 240 C522 240 520 244 520 245 C520 244 518 240 522 240 C528 240 528 249 520 256Z" fill="#e8546e" stroke-width="2" />
+          <path d="M504 236 L500 232 M536 236 L540 232 M520 228 V222" fill="none" stroke-width="2.600" />
+        </g>
+        <g class="hs-label" transform="translate(520 188)"><rect x="-52" y="-22" width="104" height="34" rx="17" /><text text-anchor="middle" y="2">Meet me!</text></g>
+      </a>
+
+      <!-- lawn -->
+      <g filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-2000 640 H-10 Q200 618 400 634 Q600 646 800 626 Q930 616 1010 630 H3000 V1300 H-2000Z" class="f-grass" />
+        <g fill="none" stroke="#6f9962" stroke-width="3"><path d="M60 700 l-4-12 M70 700 l2-12 M720 720 l-4-12 M730 720 l2-12 M280 730 l-4-12 M290 730 l2-12 M900 700 l-4-12 M910 700 l2-12" /></g>
+        <!-- stepping stones -->
+        <g class="f-stone"><ellipse cx="470" cy="692" rx="40" ry="13" /><ellipse cx="450" cy="722" rx="46" ry="14" /><ellipse cx="478" cy="750" rx="52" ry="12" /></g>
+        <!-- steps -->
+        <path d="M396 630 H524 V648 H396Z" class="f-stone" /><path d="M384 648 H536 V666 H384Z" class="f-stone" />
+        <!-- fences -->
+        <g fill="#d9a56e"><path d="M148 640 H290" fill="none" stroke-width="5" /><path d="M148 658 H290" fill="none" stroke-width="5" />{pickets(150, 7).map((x) => <path d={`M${x} 676 V630 L${x + 8} 620 L${x + 16} 630 V676Z`} />)}</g>
+        <g fill="#d9a56e"><path d="M690 640 H800" fill="none" stroke-width="5" /><path d="M690 658 H800" fill="none" stroke-width="5" />{pickets(692, 5).map((x) => <path d={`M${x} 676 V630 L${x + 8} 620 L${x + 16} 630 V676Z`} />)}</g>
+      </g>
+      <use href="#bush" x="244" y="566" width="92" height="72" /><use href="#bush" x="596" y="574" width="80" height="64" />
+      <use href="#tulip" x="296" y="590" width="30" height="56" /><use href="#tulip" x="344" y="606" width="26" height="48" /><use href="#tulip" x="524" y="604" width="26" height="48" /><use href="#tulip" x="676" y="600" width="30" height="56" /><use href="#tulip" x="812" y="594" width="30" height="56" />
+
+      <!-- FRONT DOOR (main action) -->
+      <a class="hs door-hs" href="/studio/" data-hotspot="door" aria-label="Front door: open it and step into Curio's studio">
+        <rect class="hit" x="400" y="500" width="120" height="140" fill="transparent" />
+        <g class="hs-art door-art" filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <g class="door-leaf" style="transform-box:fill-box;transform-origin:0% 50%">
+            <path d="M418 630 V566 A42 42 0 0 1 502 566 V630Z" fill="#c98f5a" />
+            <path d="M440 616 V524 M460 622 V520 M480 616 V524" fill="none" stroke="#a46d3f" stroke-width="2.600" opacity=".7" />
+            <circle cx="460" cy="560" r="17" class="f-win" /><path d="M460 543 V577 M443 560 H477" fill="none" stroke-width="3" />
+            <circle cx="488" cy="590" r="5.500" fill="#f7d774" stroke-width="2.600" />
+          </g>
+        </g>
+        <g class="hs-label" transform="translate(460 424)" style="display:none"><rect x="-90" y="-22" width="180" height="34" rx="17" /><text text-anchor="middle" y="2">Step inside!</text></g>
+      </a>
+      <g class="hs-label-static" transform="translate(460 488)"><g class="hs-label door-label"><rect x="-70" y="-22" width="140" height="34" rx="17" /><text text-anchor="middle" y="2">Come on in!</text></g></g>
+
+      <!-- lantern + OPEN sign -->
+      <g filter="url(#crayon)" stroke="#3b2a2a" stroke-width="3.600" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M460 452 V470" fill="none" /><rect x="450" y="470" width="20" height="26" rx="4" fill="#f7d774" /><path d="M450 480 H470" fill="none" stroke-width="2.600" /><path d="M446 470 H474 L460 462Z" fill="#a46d3f" />
+        <path d="M526 504 V516" fill="none" stroke-width="2.600" />
+        <g class="open-sign" style="transform-box:fill-box;transform-origin:50% 0"><rect x="508" y="516" width="38" height="22" rx="6" fill="#fff6e6" stroke-width="3" /><text x="527" y="531" text-anchor="middle" class="t open-text">OPEN ✿</text></g>
+      </g>
+
+      <!-- MAILBOX → contact -->
+      <a class="hs mail-hs" href="/work-with-me/" data-hotspot="mailbox" aria-label="MAIL: the red mailbox, write to me" data-mt="translate(122 215) scale(.9)">
+        <g class="hs-art" filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="150" y="500" width="110" height="170" fill="transparent" stroke="none" />
+          <rect x="196" y="600" width="14" height="70" fill="#c98f5a" />
+          <g class="letters"><rect x="150" y="548" width="52" height="34" rx="3" fill="#dce9d3" transform="rotate(-18 176 565)" /><rect x="164" y="540" width="52" height="34" rx="3" fill="#fbd9e0" transform="rotate(-6 190 556)" /><path d="M164 546 L190 562 L216 546" fill="none" stroke-width="2.600" transform="rotate(-6 190 556)" /><path d="M190 558 C186 553 187 549 190 550 C193 549 194 553 190 558Z" fill="#e8546e" stroke-width="1.600" transform="rotate(-6 190 556)" /></g>
+          <path d="M162 604 V556 Q162 520 202 520 Q242 520 242 556 V604Z" fill="#e0604f" />
+          <path d="M170 566 Q172 536 202 534" fill="none" stroke="#fff" stroke-width="3" opacity=".35" />
+          <rect x="178" y="560" width="48" height="10" rx="3" fill="#2f2a3a" stroke-width="2.600" />
+          <text x="202" y="594" text-anchor="middle" class="t mail-text">MAIL</text>
+          <path d="M242 540 H264 V556 H242" fill="#f7d774" stroke-width="3" />
+        </g>
+        <g class="hs-label" transform="translate(204 494)"><rect x="-60" y="-22" width="120" height="34" rx="17" /><text text-anchor="middle" y="2">Write to me</text></g>
+      </a>
+
+      <!-- CHALKBOARD → workshops -->
+      <a class="hs chalk-hs" href="/workshops/" data-hotspot="chalkboard" aria-label="Workshops this month! The chalkboard sign" data-mt="translate(-268 235) scale(.9)">
+        <g class="hs-art" filter="url(#pencil)" stroke="#3b2a2a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="hit" x="808" y="560" width="120" height="140" fill="transparent" stroke="none" />
+          <path d="M826 690 L846 600 M916 690 L896 600" fill="none" stroke="#c98f5a" stroke-width="9" />
+          <path d="M818 690 H924" fill="none" stroke-width="5" />
+          <path d="M826 570 H916 V664 H826Z" fill="#c98f5a" /><rect x="834" y="578" width="74" height="78" rx="4" fill="#41524a" stroke-width="3" />
+          <text x="871" y="602" text-anchor="middle" class="t chalk-text">Workshops</text><text x="871" y="623" text-anchor="middle" class="t chalk-text">this month!</text>
+          <path d="M850 640 q6 -8 12 0 t12 0 t12 0" fill="none" stroke="#f6b5c0" stroke-width="3" />
+        </g>
+        <g class="hs-label" transform="translate(871 548)"><rect x="-64" y="-22" width="128" height="34" rx="17" /><text text-anchor="middle" y="2">Workshops</text></g>
+      </a>
+
+      <!-- Chimney puffs → hearts -->
+      <g class="chimney-hs" data-chimney role="button" tabindex="0" aria-label="Chimney smoke: poke the puffs">
+        <rect x="316" y="60" width="90" height="130" fill="transparent" />
+        <g class="puffs" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="3.600" fill="#fff">
+          <circle class="puff p1" cx="350" cy="170" r="12" /><circle class="puff p2" cx="360" cy="140" r="16" /><circle class="puff p3" cx="378" cy="106" r="20" />
+        </g>
+        <g class="puff-hearts" filter="url(#wobble)" stroke="#3b2a2a" stroke-width="3" fill="#f4838f" stroke-linejoin="round">
+          <path class="ph p1" d="M350 176 C336 166 338 152 348 154 C352 155 350 160 350 161 C350 160 348 155 354 154 C364 152 364 166 350 176Z" />
+          <path class="ph p2" d="M362 148 C344 135 347 118 360 120 C365 121 362 128 362 129 C362 128 360 121 368 120 C380 118 380 136 362 148Z" />
+          <path class="ph p3" d="M380 116 C358 100 362 78 378 80 C384 81 380 90 380 91 C380 90 378 81 388 80 C402 78 404 102 380 116Z" />
+        </g>
+      </g>
+
+      <!-- Curio the cat, waving by the door -->
+      <g class="cat-stand" data-cat role="button" tabindex="0" aria-label="Curio the cat. Say hi!">
+        <g transform="translate(318 596)"><g class="cat-normal"><Waving size={116} /></g><g class="cat-cool"><Sunglasses size={116} /></g></g>
+        <g class="cat-bubble" data-cat-bubble-wrap transform="translate(236 586)"><rect x="-4" y="-26" width="84" height="32" rx="16" /><text data-cat-bubble x="38" y="-4" text-anchor="middle"></text></g>
+        <g data-hearts transform="translate(376 596)"></g>
+      </g>
+
+      <text class="t knock" x="500" y="772" text-anchor="middle">↑ knock knock ↑</text>
+
+      <!-- night: dim, then lights on top -->
+      <rect class="dim" x="-2000" y="-200" width="5000" height="1500" fill="#2d1f66" pointer-events="none" />
+      <g class="lights" pointer-events="none">
+        <circle cx="460" cy="482" r="70" fill="url(#lampG)" />
+        <path d="M326 548 V492 A26 26 0 0 1 378 492 V548Z" fill="#ffe08a" stroke="#3b2a2a" stroke-width="4" /><path d="M352 466 V548 M326 505 H378" fill="none" stroke="#3b2a2a" stroke-width="3.200" />
+        <path d="M542 548 V492 A26 26 0 0 1 594 492 V548Z" fill="#ffe08a" stroke="#3b2a2a" stroke-width="4" /><path d="M568 466 V548 M542 505 H594" fill="none" stroke="#3b2a2a" stroke-width="3.200" />
+        <rect x="636" y="540" width="138" height="72" rx="6" fill="#ffe9a8" opacity=".6" />
+        <rect x="450" y="470" width="20" height="26" rx="4" fill="#ffe08a" stroke="#3b2a2a" stroke-width="3.600" />
+      </g>
+    </svg>
+    <div class="door-fade" aria-hidden="true"></div>
+  </div>
+
+</div>
