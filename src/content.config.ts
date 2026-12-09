@@ -32,6 +32,7 @@ const artworks = defineCollection({
     size: z.string().optional(),
     materials: z.string().optional(),
     featured: z.boolean().default(false),        // shows in "Selected work" on the Home page
+    portfolio: z.boolean().default(false),       // ticked = in the downloadable portfolio (/work/print/) by default
     date: z.coerce.date().optional(),            // date added: newest first
     // Not live yet: nothing here is shown while features.shop is false (see TURNING-ON-THE-SHOP.md)
     selling: z.object({ price: z.number().optional(), available: z.boolean().default(false) }).optional(),

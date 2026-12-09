@@ -1,0 +1,133 @@
+---
+// Downloadable portfolio (A4 PDF). Not in the menu or sitemap: bookmark /work/print/.
+// Pick pieces with the checkboxes, reorder with the arrows, click "Save as PDF". Choices are remembered on this device.
+// Default pieces: artworks with "Put in my portfolio PDF?" ticked (or the Home page pieces if none are ticked).
+// Wording: src/content/pages/portfolio.md (editor: Page wording → Portfolio PDF).
+import '@fontsource/gochi-hand/latin-400.css';
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-800.css';
+import '../../styles/portfolio.css';
+import SvgFilters from '../../components/SvgFilters.astro';
+import Cat from '../../assets/doodles/cat/Cat.astro';
+import Star from '../../assets/doodles/Star.astro';
+import { getArt } from '../../lib/art';
+import { getPage } from '../../lib/pages';
+import { site, photos, paragraphs } from '../../lib/site';
+import { features } from '../../config/features';
+import { igHandle, igProfile, waCommunity, hasWhatsApp, waNumber, email, hasEmail } from '../../lib/contact';
+
+const { d } = await getPage('portfolio');
+const { art } = await getArt();
+const anyTicked = art.some((x) => x.a.data.portfolio);
+const items = art.map(({ a, m }) => {
+  const pics = photos(a.data.images);
+  const src = a.data.cover || pics[0]?.src || '';
+  const alt = pics[0]?.alt || a.data.title;
+  const facts = [m.name, a.data.materials, a.data.size, a.data.year && String(a.data.year)].filter(Boolean).join(' · ');
+  const blurb = d.showDescriptions !== false ? paragraphs(a.body ?? '')[0] ?? '' : '';
+  return { id: a.id, title: a.data.title, src, alt, facts, blurb, on: anyTicked ? a.data.portfolio : a.data.featured };
+}).filter((x) => x.src);
+// Default order: pre-selected pieces first (newest first), then the rest.
+items.sort((x, y) => Number(y.on) - Number(x.on));
+const siteUrl = Astro.site && !String(Astro.site).includes('placeholder') ? String(Astro.site).replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+const offers: string[] = Array.isArray(d.offers) ? d.offers : [];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.siteName} · Portfolio</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="pf">
+    <SvgFilters />
+
+    <!-- Tools (never printed) -->
+    <aside class="tools no-print" aria-label="Portfolio tools">
+      <div class="tools-top">
+        <a href="/work/" class="back">← Back to the site</a>
+        <button type="button" class="save" data-pf-print>Save as PDF</button>
+      </div>
+      <p class="hint">Tick the pieces you want, use ↑ ↓ to change the order, then press <strong>Save as PDF</strong>. In the print window choose <strong>“Save as PDF”</strong> as the printer. Your choices are remembered on this device.</p>
+      <p class="hint">✎ You can also click the text on the cover to change it just for this download.</p>
+      <div class="pick-head">
+        <strong><span data-pf-count>0</span> pieces chosen</strong>
+        <span class="pick-btns">
+          <button type="button" data-pf-all>All</button>
+          <button type="button" data-pf-none>None</button>
+          <button type="button" data-pf-reset>Reset</button>
+        </span>
+      </div>
+      <ul class="pick" data-pf-pick>
+        {items.map((x) => (
+          <li data-id={x.id}>
+            <label>
+              <input type="checkbox" data-pf-check value={x.id} checked={x.on} data-default={x.on ? '1' : '0'} />
+              <img src={x.src} alt="" loading="lazy" />
+              <span>{x.title}</span>
+            </label>
+            <span class="move">
+              <button type="button" data-pf-up aria-label={`Move ${x.title} earlier`}>↑</button>
+              <button type="button" data-pf-down aria-label={`Move ${x.title} later`}>↓</button>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <!-- The portfolio itself -->
+    <main class="doc">
+      <section class="sheet cover">
+        <div class="cover-cat"><Cat pose="painting" size={230} /></div>
+        <p class="label" contenteditable="true" spellcheck="false">{d.label}</p>
+        <h1>{site.siteName}<Star size={28} color="#f2c94c" /></h1>
+        <p class="tag" contenteditable="true" spellcheck="false">{site.tagline}</p>
+        <p class="pitch" contenteditable="true">{d.pitch}</p>
+        <p class="cover-contact">Instagram @{igHandle}{siteUrl && <> · {siteUrl}</>}</p>
+      </section>
+
+      <section class="sheet works">
+        <h2>{d.worksTitle}</h2>
+        <div class="grid" data-pf-grid>
+          {items.map((x) => (
+            <figure data-piece={x.id} hidden={!x.on}>
+              <div class="pic"><img src={x.src} alt={x.alt} /></div>
+              <figcaption>
+                <strong>{x.title}</strong>
+                {x.facts && <span class="facts">{x.facts}</span>}
+                {x.blurb && <span class="blurb">{x.blurb}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="empty no-print" data-pf-empty hidden>No pieces chosen yet. Tick some on the left.</p>
+      </section>
+
+      <section class="sheet end">
+        {offers.length > 0 && <>
+          <h2>{d.offersTitle}</h2>
+          <ul class="offers">{offers.map((o) => <li>{o}</li>)}</ul>
+        </>}
+        <div class="end-contact">
+          <Cat pose="envelope" size={150} />
+          <h2>{d.contactTitle}</h2>
+          <p>{d.contactText}</p>
+          <ul class="ways">
+            <li><strong>Instagram</strong> <a href={igProfile}>@{igHandle}</a></li>
+            {hasEmail && <li><strong>Email</strong> <a href={`mailto:${email}`}>{email}</a></li>}
+            {features.workshops && (waCommunity || hasWhatsApp) && <li><strong>Workshops</strong> {hasWhatsApp ? <>WhatsApp +{waNumber}</> : <a href={waCommunity}>WhatsApp community</a>}</li>}
+            {siteUrl && <li><strong>Website</strong> {siteUrl}</li>}
+            {site.contact.city && !/somewhere/i.test(site.contact.city) && <li><strong>Based in</strong> {site.contact.city}</li>}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      import '../../scripts/portfolio.js';
+    </script>
+  </body>
+</html>

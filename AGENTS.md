@@ -44,7 +44,7 @@ src/
   lib/contact.ts           ALL contact links: igDm, workshopContact(), hasWhatsApp, waCommunity, hasEmail, mailLink. Change channels here
   lib/art.ts, mediums.ts, pages.ts, site.ts   data helpers
   components/              ArtCard, ArtImage, ContactButtons (Instagram + email), Header, TabBar (phone bottom bar), Footer
-  pages/                   index, about, contact, work/index (filters + search), work/[slug] (detail + lightbox), workshops/[...slug], 404, admin
+  pages/                   index, about, contact, work/index (filters + search), work/[slug] (detail + lightbox), work/print (portfolio PDF), workshops/[...slug], 404, admin
   features/workshops/      Workshops page + Home section (only built when the switch is on)
   features/shop/           dormant shop (order slip). Aliased to features/off.astro when off, so none of it ships
   assets/doodles/          hand-drawn SVG art; cat/CatBase.astro is the master cat, other files are poses
@@ -57,6 +57,13 @@ public/admin/config.yml    the editor's forms
 vercel.json                hosting: headers, redirects, /admin blocked
 archive/, before-art/, before-after/, design-samples/   history and references, not part of the build
 ```
+
+## 4b. Portfolio PDF (/work/print/)
+- Hidden page (noindex, not in nav or sitemap): a standalone A4 layout (cover, works grid 2 per row, "what I can make" and contact page), then the browser's Save as PDF.
+- Files: `src/pages/work/print.astro`, `src/styles/portfolio.css`, `src/scripts/portfolio.js`, wording in `src/content/pages/portfolio.md`.
+- Default pieces: artworks with `portfolio: true`, or `featured` if none are ticked. On the page the owner ticks and reorders pieces; this is saved in localStorage (`curio-portfolio-v1`). Cover text is `contenteditable` for one-off tweaks.
+- Print CSS uses `@page { margin: 12mm }` and square, contain-fit photos so 4 pieces fit per page. Phone styles are `screen`-only so they never affect printing. Check changes by printing to PDF (e.g. headless Edge `--print-to-pdf`).
+- `vercel.json` / `_redirects` must not redirect `/work/print`.
 
 ## 5. Feature switches
 - **Workshops:** `settings.json → showWorkshops` (editable in the CMS). When off, there's no tab, page or Home section, and nothing ships.

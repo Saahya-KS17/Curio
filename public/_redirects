@@ -7,8 +7,6 @@
 /commissions/   /contact/   301
 /work-with-me   /contact/   301
 /work-with-me/  /contact/   301
-/work/print     /work/      301
-/work/print/    /work/      301
 /portfolio/*    /work/:splat 301
 /portfolio      /work/      301
 /journal/*      /           301

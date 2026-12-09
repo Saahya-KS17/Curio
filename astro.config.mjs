@@ -9,7 +9,7 @@ const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   site: 'https://curio-placeholder.example',
   devToolbar: { enabled: false },
-  integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') && !page.includes('/work/print') })],
   build: { inlineStylesheets: 'auto' },
   vite: {
     // Compile-time switch: with features.shop false the shop script is removed from the bundle entirely.

@@ -53,6 +53,20 @@ That's all. To hide one again later, empty its box and Publish.
 
 **Tip:** the words on the buttons ("Join my WhatsApp community", "Email me") are under *Contact button words* on the same screen, and the box headings and text on the Contact page are under *Page wording → Contact page*.
 
+## Download your portfolio (PDF)
+A ready-to-send PDF of your work for cafés and brands. It's a hidden page: it isn't in the menu, so bookmark it.
+
+1. Open **`/work/print/`** on a computer: <http://localhost:4321/work/print/> on your computer, or `your-site.vercel.app/work/print/` online.
+2. On the left, **tick the pieces** you want and use **↑ ↓** to change their order. **All / None / Reset** help too. The pages on the right change as you go.
+3. Optional: **click the text on the cover** to change it just for this one download (for example, add the café's name).
+4. Press **Save as PDF**. In the print window, set the printer to **Save as PDF**, then save.
+
+Your choices are remembered on that computer for next time. **Reset** goes back to your defaults.
+
+**Changing the defaults** (in the editor):
+- Each artwork has a **Put in my portfolio PDF?** tick box. Ticked pieces are chosen automatically. If none are ticked, your *Show on the Home page* pieces are used.
+- *Page wording → Portfolio PDF (download page)*: the cover text, headings, the "What I can make for you" list, the contact text, and whether artwork descriptions are shown.
+
 ## Add an artwork
 1. Editor → **Artworks → New Artwork**.
 2. Title, Category, then **Photos → Add**: upload a photo and describe it in a few words (for people using screen readers, e.g. "Blue teapot with a wobbly spout"). The first photo is the cover; add process or finished shots too with a label.

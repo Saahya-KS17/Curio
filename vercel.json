@@ -56,16 +56,6 @@
       "permanent": true
     },
     {
-      "source": "/work/print",
-      "destination": "/work/",
-      "permanent": true
-    },
-    {
-      "source": "/work/print/",
-      "destination": "/work/",
-      "permanent": true
-    },
-    {
       "source": "/portfolio",
       "destination": "/work/",
       "permanent": true

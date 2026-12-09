@@ -28,6 +28,9 @@ A plain-language list of everything that makes the Curio website work, and why e
 - **`Preview my website.bat`**: just shows the website on your computer.
 - **`Publish my website.bat`**: checks nothing is broken, then sends your changes to GitHub, and Vercel puts them live.
 
+## Portfolio PDF
+A hidden page at `/work/print/` turns your chosen pieces into an A4 portfolio you can save as a PDF and send to cafés and brands. You pick and order the pieces on the page. See *Download your portfolio* in `HOW-TO-UPDATE.md`.
+
 ## Switches
 - **Workshops**: on, showing "Workshops coming soon". Change it in the editor: *Site settings → Show Workshops on my website*.
 - **Shop**: off, and none of its code is on the website. See `TURNING-ON-THE-SHOP.md`.

@@ -44,6 +44,7 @@ collections:
       - { name: size, label: "Size (optional)", widget: string, required: false }
       - { name: materials, label: "Materials (optional)", widget: string, required: false }
       - { name: featured, label: "Show on the Home page?", widget: boolean, default: false, hint: "Featured pieces appear first in 'Selected work'." }
+      - { name: portfolio, label: "Put in my portfolio PDF?", widget: boolean, default: false, required: false, hint: "Ticked pieces are pre-selected on your portfolio download page (/work/print/). If none are ticked, your Home page pieces are used." }
       - { name: date, label: "Date added", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Newest first on the Work page." }
       - name: selling
         label: "Selling (not live yet)"
@@ -170,6 +171,19 @@ collections:
           - { name: pastTitle, label: "Heading above past workshops", widget: string }
           - { name: homeTitle, label: "Heading of the Home page section", widget: string }
           - { name: homeButton, label: "Button in the Home page section", widget: string }
+
+      - name: portfolio
+        label: "Portfolio PDF (download page)"
+        file: src/content/pages/portfolio.md
+        fields:
+          - { name: label, label: "Small word above your name on the cover", widget: string }
+          - { name: pitch, label: "Cover text (who you are, what you make)", widget: text }
+          - { name: worksTitle, label: "Heading above the artworks", widget: string }
+          - { name: offersTitle, label: "Heading above what you can make", widget: string }
+          - { name: offers, label: "What I can make for you", widget: list, field: { name: item, label: "Item", widget: string } }
+          - { name: contactTitle, label: "Heading of the contact page", widget: string }
+          - { name: contactText, label: "Text on the contact page", widget: text }
+          - { name: showDescriptions, label: "Show artwork descriptions in the PDF?", widget: boolean, default: true, required: false }
 
       - name: notfound
         label: "'Page not found' page"
